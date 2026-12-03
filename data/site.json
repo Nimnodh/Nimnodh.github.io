@@ -458,7 +458,8 @@
         "Modelled the chassis in Autodesk Fusion 360",
         "ESP32 + L298N driver, geared DC motors, QTR-8A IR array, Li-ion with MT3608 boost to 12V",
         "Wrote MicroPython for motor control, sensing and line following, and documented the build"
-      ]
+      ],
+      "logo": "assets/logos/zone24x7.png"
     },
     {
       "id": "interact",
