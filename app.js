@@ -88,13 +88,16 @@
   $("#yt-list").innerHTML = groups.youtube.map((p) => {
     const s = stats[p.id] || {};
     const top = (s.latest || [])[0];
-    const img = p.image || (top && top.thumb) || s.banner || "assets/yt-placeholder.svg";
+    // maxresdefault is a true 16:9 frame (hqdefault has black bars); fall back if a video has none.
+    const hq = top && top.id ? `https://i.ytimg.com/vi/${top.id}/hqdefault.jpg` : "";
+    const img = p.image || (top && top.id ? `https://i.ytimg.com/vi/${top.id}/maxresdefault.jpg` : top && top.thumb) || s.banner || "assets/yt-placeholder.svg";
     const playUrl = top ? `https://www.youtube.com/watch?v=${top.id}` : p.url;
     const avatar = s.image || p.avatar || "assets/avatar.svg";
     const sub = p.url ? p.url + (p.url.includes("?") ? "&" : "?") + "sub_confirmation=1" : "#";
     return `<article class="yt-card reveal">
       <a class="player" href="${esc(playUrl)}" target="_blank" rel="noopener" aria-label="Watch ${esc(top ? top.title : p.title)} on YouTube">
-        <img src="${esc(img)}" alt="" loading="lazy" />
+        <span class="backdrop" style="background-image:url('${esc(img)}')"></span>
+        <img src="${esc(img)}" alt="" loading="lazy" ${hq ? `onerror="this.onerror=null;this.src='${esc(hq)}';this.previousElementSibling.style.backgroundImage='url(${esc(hq)})'"` : ""} />
         <span class="play"></span>
         <span class="bar"><span>▶ ❚❚</span><span class="track"></span><span>${top ? "NEW" : "LIVE"}</span></span>
       </a>
