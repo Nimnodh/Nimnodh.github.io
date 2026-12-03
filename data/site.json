@@ -153,6 +153,29 @@
           "views": 2812,
           "posts": 13
         }
+      ],
+      "topClips": [
+        {
+          "platform": "TikTok",
+          "title": "What if all 8 billion people moved to Australia?",
+          "views": 3561,
+          "url": "https://www.tiktok.com/@whatthezonch/video/7709200152317136146",
+          "thumbId": "5iCg0lUorDI"
+        },
+        {
+          "platform": "Instagram",
+          "title": "1.5 million people calling in sick for GTA 6?",
+          "views": 1668,
+          "url": "https://www.instagram.com/whatthezonch/reel/Df4GDPwgnCm/",
+          "thumbId": "Nxa0mPNJfeY"
+        },
+        {
+          "platform": "Instagram",
+          "title": "3.5 tennis courts each, or all of us in Canberra?",
+          "views": 1583,
+          "url": "https://www.instagram.com/whatthezonch/reel/DgGnjjOJ4E_/",
+          "thumbId": "Er305SV64qo"
+        }
       ]
     },
     {
@@ -171,5 +194,6 @@
       "repo": "https://github.com/Nimnodh/Nimnodh.github.io",
       "linkLabel": "live site"
     }
-  ]
+  ],
+  "statsUpdated": "2026-12-03"
 }

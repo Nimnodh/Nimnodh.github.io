@@ -55,7 +55,9 @@
     { v: projects.length - groups.events.length, l: "Projects", a: "var(--matrix)" },
   ].filter((t) => t.v > 0).slice(0, 4);
   $("#totals").innerHTML = totals.map((t) => `<div class="total glass reveal" style="--accent:${t.a}"><div class="val" data-count="${t.v}">0</div><div class="lbl">${t.l}</div></div>`).join("");
-  if (statsFile.fetchedAt) $("#updated").textContent = `// live stats last refreshed ${new Date(statsFile.fetchedAt).toLocaleString()}`;
+  const dfmt = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const stamp = statsFile.fetchedAt || site.statsUpdated;
+  if (stamp) $("#updated").textContent = `// stats last updated ${dfmt(stamp)}`;
 
   // ---------- Zone picker ----------
   const tiles = [
@@ -67,6 +69,9 @@
   $("#zone-nav").innerHTML = tiles.map((z) => `<a class="zone-tile ${z.cls}" href="#${z.id}"><span class="k">${z.k}</span><span class="arrow">↗</span><span class="t">${z.t}</span><span class="s">${groups[z.id].length} ${z.s}</span></a>`).join("");
   tiles.forEach((z) => ($("#" + z.id).hidden = false));
 
+  // Best short-form clips across platforms: manual entries (p.topClips) plus live YouTube Shorts.
+  const topClips = (p, s) => [...(p.topClips || []), ...(s.topShorts || []).map((v) => ({ ...v, platform: "YouTube" }))]
+    .sort((a, b) => b.views - a.views).slice(0, 3);
   const staleNote = (s) => (s?.stale ? `<span class="stale">(cached)</span>` : "");
 
   // ---------- YouTube ----------
@@ -90,17 +95,20 @@
         ${s.subscribers != null ? `<div class="subcount"><div class="l">Subscribers ${staleNote(s)}</div><div class="v" data-count="${s.subscribers}">0</div></div>` : ""}
         <div class="yt-mini">
           ${s.longCount != null ? `<div><span class="k mono">▶ VIDEOS</span><b data-count="${s.longViews}">${fmt(s.longViews)}</b><span>views · ${fmt(s.longCount)} uploaded</span></div>` : ""}
-          ${s.shortCount != null ? `<div><span class="k mono">⚡ SHORTS</span><b data-count="${s.shortViews}">${fmt(s.shortViews)}</b><span>views · ${fmt(s.shortCount)} uploaded</span></div>` : ""}
+          ${s.shortCount != null ? (() => { const pv = (p.platforms || []).reduce((t, x) => t + (x.views || 0), 0), pc = (p.platforms || []).reduce((t, x) => t + (x.posts || 0), 0); return `<div><span class="k mono">⚡ SHORTS & REELS</span><b data-count="${s.shortViews + pv}">${fmt(s.shortViews + pv)}</b><span>views · ${fmt(s.shortCount + pc)} uploaded · all platforms</span></div>`; })() : ""}
           ${s.longCount == null && s.views ? `<div><b data-count="${s.views}">${fmt(s.views)}</b><span>Total views</span></div>` : ""}
         </div>
-        <a class="btn-sub" href="${esc(sub)}" target="_blank" rel="noopener">Subscribe</a>
+        <div class="follow-row">
+          <a class="btn-sub" href="${esc(sub)}" target="_blank" rel="noopener">Subscribe</a>
+          ${(p.platforms || []).map((x) => `<a class="btn-follow ${esc((x.name || "").toLowerCase())}" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join("")}
+        </div>
       </div>
       ${p.pipeline ? `<div class="yt-extra"><div class="yt-latest-h mono">How it's made</div><ol class="pipeline">${p.pipeline.map((st, i) => `<li><span class="n mono">${String(i + 1).padStart(2, "0")}</span><b>${esc(st.step)}</b><span>${esc(st.detail || "")}</span></li>`).join("")}</ol></div>` : ""}
       ${p.platforms ? `<div class="yt-extra"><div class="yt-latest-h mono">Everywhere it's posted</div><div class="platforms">
         <a class="plat yt" href="${esc(p.url)}" target="_blank" rel="noopener"><span class="pn">YouTube</span><b>${fmt(s.views)}</b><span>views · ${fmt(s.subscribers)} subs</span></a>
-        ${p.platforms.map((x) => { const main = x.views ? ["views", x.views] : x.likes ? ["likes", x.likes] : x.followers ? ["followers", x.followers] : null; const extra = [x.views && x.likes && `${fmt(x.likes)} likes`, x.followers && main?.[0] !== "followers" && `${fmt(x.followers)} followers`, x.posts && `${fmt(x.posts)} posts`].filter(Boolean).join(" · "); return `<a class="plat ${esc((x.name || "").toLowerCase())}" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="pn">${esc(x.name)}</span><b>${main ? fmt(main[1]) : "→"}</b><span>${main ? main[0] : "Follow"}${extra ? " · " + extra : ""}</span></a>`; }).join("")}
+        ${p.platforms.map((x) => { const main = x.views ? ["views", x.views] : x.likes ? ["likes", x.likes] : x.followers ? ["followers", x.followers] : null; const extra = [x.views && x.likes && `${fmt(x.likes)} likes`, x.followers && main?.[0] !== "followers" && `${fmt(x.followers)} followers`, x.posts && `${fmt(x.posts)} posts`].filter(Boolean).join(" · "); return `<a class="plat ${esc((x.name || "").toLowerCase())}" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="pn">${esc(x.name)}</span><b>${main ? fmt(main[1]) : "→"}</b><span>${main ? main[0] : "Follow"}${extra ? " · " + extra : ""}</span>${x.asOf ? `<span class="asof mono">updated ${dfmt(x.asOf)}</span>` : ""}</a>`; }).join("")}
       </div></div>` : ""}
-      ${[["Most viewed videos", s.topVideos, "watch?v="], ["Most viewed Shorts", s.topShorts, "shorts/"]].filter(([, l]) => (l || []).length).map(([h, list, path]) => `<div class="yt-extra"><div class="yt-latest-h mono">${h}</div><div class="yt-row">${list.map((v, i) => `<a class="yt-vid" href="https://www.youtube.com/${path}${esc(v.id)}" target="_blank" rel="noopener"><span class="thumb"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy" /><span class="rank">#${i + 1}</span><span class="vc">${fmt(v.views)} views</span></span><span>${esc(v.title)}</span></a>`).join("")}</div></div>`).join("")}
+      ${[["Most viewed videos", s.topVideos, "watch?v="], ["Most viewed Shorts & Reels · all platforms", topClips(p, s), "shorts/"]].filter(([, l]) => (l || []).length).map(([h, list, path]) => `<div class="yt-extra"><div class="yt-latest-h mono">${h}</div><div class="yt-row">${list.map((v, i) => `<a class="yt-vid" href="${esc(v.url || `https://www.youtube.com/${path}${v.id}`)}" target="_blank" rel="noopener"><span class="thumb"><img src="https://i.ytimg.com/vi/${esc(v.thumbId || v.id)}/hqdefault.jpg" alt="" loading="lazy" /><span class="rank">#${i + 1}</span>${v.platform ? `<span class="pf ${esc(v.platform.toLowerCase())}">${esc(v.platform)}</span>` : ""}<span class="vc">${fmt(v.views)} views</span></span><span>${esc(v.title)}</span></a>`).join("")}</div></div>`).join("")}
     </article>`;
   }).join("");
 
