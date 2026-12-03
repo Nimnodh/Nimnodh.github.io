@@ -206,7 +206,7 @@ ${tags ? `\n<span class="p">$</span> ls stack/\n${tags}\n` : ""}${links ? `\n<sp
   // ---------- Experience ----------
   $("#exp-list").innerHTML = groups.experience.map((p) => `<li class="exp reveal">
       <div class="when mono">${esc(p.start || "")}${p.end ? " – " + esc(p.end) : ""}</div>
-      <div class="what"><h3>${esc(p.role)}</h3><div class="org">${esc(p.org)}${p.location ? ` · <span>${esc(p.location)}</span>` : ""}</div>
+      <div class="what">${p.logo ? `<img class="exp-logo" src="${esc(p.logo)}" alt="${esc(p.org)} logo" loading="lazy" />` : ""}<h3>${esc(p.role)}</h3><div class="org">${esc(p.org)}${p.location ? ` · <span>${esc(p.location)}</span>` : ""}</div>
       ${(p.points || []).length ? `<ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>
     </li>`).join("");
   $("#experience").hidden = !groups.experience.length;

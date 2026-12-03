@@ -429,19 +429,21 @@
       "location": "Ho Chi Minh City",
       "points": [
         "Selected after CV and interview rounds, now in the probation period"
-      ]
+      ],
+      "logo": "assets/logos/rise.jpg"
     },
     {
       "id": "neo",
       "type": "experience",
       "role": "Technology Department Member (Probation)",
-      "org": "RMIT Neo Culture Tech",
+      "org": "RMIT Neo Culture Tech (NCT)",
       "start": "Nov 2026",
       "end": "Present",
       "location": "Ho Chi Minh City",
       "points": [
         "Selected after CV and interview rounds, now in the probation period"
-      ]
+      ],
+      "logo": "assets/logos/nct.jpg"
     },
     {
       "id": "zone24x7",

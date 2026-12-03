@@ -559,3 +559,8 @@ html, body { overflow-x: clip; }
 @media (max-width: 900px) { .stats-label { justify-content: center; } }
 .stats-label .new { white-space: nowrap; }
 @media (max-width: 640px) { .stats-label { flex-direction: column; gap: 6px; text-align: center; margin-inline: auto; } .stats-label .arr { display: none; } }
+
+/* Organisation logos on experience cards */
+.exp .what { position: relative; }
+.exp-logo { float: right; width: 64px; height: 64px; border-radius: 14px; object-fit: cover; margin: 0 0 10px 16px; border: 1px solid var(--line); box-shadow: 0 10px 30px -12px rgba(0,0,0,.8); }
+@media (max-width: 700px) { .exp-logo { width: 52px; height: 52px; border-radius: 12px; } }
