@@ -346,12 +346,12 @@
       "date": "2025-09-15",
       "location": "RMIT University · Colombo, Sri Lanka",
       "role": "Completed",
-      "description": "An intensive future-skills and entrepreneurship program run by RMIT University. I presented on stage at the certificate ceremony in Colombo.",
+      "description": "A multi-week entrepreneurship course by RMIT University. With my friends, I developed a business idea from scratch: an all-in-one, AI-powered, gamified gym app. We pitched it at the program's final event in Colombo.",
       "photos": [
         {
           "src": "assets/events/hex-speaking.jpg",
           "thumb": "assets/events/hex-speaking-sm.jpg",
-          "alt": "Nimnodh presenting with a microphone at the HEX High ceremony"
+          "alt": "Nimnodh pitching the team's AI gym app at the HEX High final event"
         },
         {
           "src": "assets/events/hex-certificate.jpg",
@@ -408,8 +408,8 @@
   ],
   "aboutPhoto": {
     "src": "assets/about-speaking.jpg",
-    "alt": "Nimnodh presenting at the RMIT HEX High ceremony in Colombo",
-    "caption": "Pitching at RMIT HEX High, Colombo",
+    "alt": "Nimnodh pitching the team's AI gym app at the RMIT HEX High final event in Colombo",
+    "caption": "Pitching our AI gym app at RMIT HEX High, Colombo",
     "credit": "Yasansha Edirisinghe"
   }
 }
