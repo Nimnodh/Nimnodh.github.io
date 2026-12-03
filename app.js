@@ -159,6 +159,7 @@
     const url = p.url || (p.placeId ? `https://www.roblox.com/games/${p.placeId}` : "#");
     return `<article class="rbx-card reveal">
       <div class="shot">
+        <span class="backdrop" style="background-image:url('${esc(thumb)}')"></span>
         <img class="thumb" src="${esc(thumb)}" alt="${esc(p.title)} thumbnail" loading="lazy" />
         <span class="online">${fmt(s.playing ?? 0)} ONLINE</span>
         <img class="ico" src="${esc(icon)}" alt="" loading="lazy" />
