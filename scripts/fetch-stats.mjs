@@ -118,10 +118,13 @@ for (const p of site.projects) {
 }
 // Roblox studio totals: every experience listed (public, private and archived)
 async function studio(st) {
-  const ids = st.universeIds.join(",");
+  // The games API takes at most 50 ids per call
+  const chunks = [];
+  for (let i = 0; i < st.universeIds.length; i += 50) chunks.push(st.universeIds.slice(i, i + 50).join(","));
+  const many = async (path) => ({ data: (await Promise.all(chunks.map((ids) => getJson(`https://games.roblox.com/v1/${path}?universeIds=${ids}`)))).flatMap((r) => r.data || []) });
   const [games, votes, group, icon] = await Promise.all([
-    getJson(`https://games.roblox.com/v1/games?universeIds=${ids}`),
-    getJson(`https://games.roblox.com/v1/games/votes?universeIds=${ids}`).catch(() => null),
+    many("games"),
+    many("games/votes").catch(() => null),
     st.groupId ? getJson(`https://groups.roblox.com/v1/groups/${st.groupId}`).catch(() => null) : null,
     st.groupId ? getJson(`https://thumbnails.roblox.com/v1/groups/icons?groupIds=${st.groupId}&size=150x150&format=Png`).catch(() => null) : null,
   ]);

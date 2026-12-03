@@ -186,7 +186,7 @@
   const rs = site.robloxStudio;
   if (rs && groups.roblox.length) {
     const t = { ...(rs.fallback || {}), ...(statsFile.studio || {}) };
-    const tiles = [["TOTAL VISITS", t.visits, "y"], ["GROUP MEMBERS", t.members, "g"], ["FAVORITES", t.favorites, "p"], ["LIKES", t.likes, ""]].filter(([, v]) => v);
+    const tiles = [["TOTAL VISITS · ALL GAMES", t.visits, "y"], ["STUDIO MEMBERS", t.members, "g"], ["TOTAL FAVORITES", t.favorites, "p"], ["TOTAL LIKES", t.likes, ""]].filter(([, v]) => v);
     const el = document.createElement("div");
     el.className = "rbx-studio reveal";
     el.innerHTML = `<div class="who">
@@ -196,7 +196,7 @@
       </div>
       <div class="score">${tiles.map(([l, v, c]) => `<div><div class="l">${l}</div><div class="v ${c}" data-count="${v}">${fmt(v)}</div></div>`).join("")}</div>
       ${rs.url ? `<a class="studio-link mono" href="${esc(rs.url)}" target="_blank" rel="noopener">View studio on Roblox →</a>` : ""}
-      <div class="rbx-note">Totals across ${t.games || "all"} experiences, including older and archived games.</div>`;
+      <div class="rbx-note">${esc((rs.note || "Totals across {n} experiences, including older and archived games.").replace("{n}", t.games || "all"))}</div>`;
     $("#rbx-list").before(el);
   }
 
