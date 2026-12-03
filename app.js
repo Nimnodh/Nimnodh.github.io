@@ -184,7 +184,7 @@
     const links = [p.url && `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.linkLabel || "open")}</a>`, p.repo && `<a href="${esc(p.repo)}" target="_blank" rel="noopener">source</a>`].filter(Boolean).join("  ");
     return `<article class="term reveal">
       <div class="bar"><i></i><i></i><i></i><span>~/projects/${esc(slug)}</span></div>
-      ${p.image ? `<div class="shot"><img src="${esc(p.image)}" alt="" loading="lazy" /></div>` : ""}
+      ${p.image ? `<div class="shot${p.imageIsLogo ? " logo" : ""}"><img src="${esc(p.image)}" alt="" loading="lazy" /></div>` : ""}
       <pre><span class="p">$</span> cat README.md
 <b>${esc(p.title)}</b>
 <span class="c"># ${esc(p.description)}</span>

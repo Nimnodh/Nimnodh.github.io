@@ -215,7 +215,9 @@
         "Engineers Without Borders",
         "Team project",
         "RMIT"
-      ]
+      ],
+      "image": "assets/logos/ewb-banner.jpg",
+      "imageIsLogo": true
     },
     {
       "id": "this-website",

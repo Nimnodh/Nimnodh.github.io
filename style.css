@@ -572,3 +572,6 @@ html, body { overflow-x: clip; }
 .copy-btn { padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); color: var(--muted); font-size: 12px; cursor: pointer; }
 .copy-btn:hover { color: var(--text); background: var(--glass-hi); }
 @media (max-width: 420px) { .email-btn { font-size: 14px; padding: 12px 18px; } }
+
+.term .shot.logo { background: #fff; }
+.term .shot.logo img { filter: none; object-fit: contain; }
