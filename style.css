@@ -548,3 +548,14 @@ html, body { overflow-x: clip; }
 /* Smoother scrolling: keep heavy layers on their own GPU layer */
 .bg .blob, .cursor-glow { will-change: transform; }
 .zone { contain: paint; }
+
+/* Label above the hero stats */
+.stats-label { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; font-size: 13px; color: var(--muted); transition: color .2s; }
+.stats-label .new { font-weight: 700; font-size: 11px; letter-spacing: .12em; color: #fff; background: linear-gradient(135deg, #ff3b3b, #f472b6); padding: 4px 9px; border-radius: 6px; }
+.stats-label .arr { transition: transform .2s; }
+.stats-label:hover { color: var(--text); }
+.stats-label:hover .arr { transform: translateX(3px); }
+.stats-label + .hero-stats { margin-top: 14px; }
+@media (max-width: 900px) { .stats-label { justify-content: center; } }
+.stats-label .new { white-space: nowrap; }
+@media (max-width: 640px) { .stats-label { flex-direction: column; gap: 6px; text-align: center; margin-inline: auto; } .stats-label .arr { display: none; } }

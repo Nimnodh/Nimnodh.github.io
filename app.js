@@ -62,6 +62,8 @@
     { v: sum(groups.roblox, "visits"), l: "Game visits", a: "var(--rbx)" },
     { v: groups.code.length + groups.youtube.length + groups.roblox.length, l: "Projects", a: "var(--matrix)" },
   ].filter((t) => t.v > 0).slice(0, 4);
+  const yt0 = groups.youtube[0];
+  if (yt0 && totals.length) { const l = $("#stats-label"); l.innerHTML = `<span class="new">NEW PROJECT</span> ${esc(yt0.title || "")}${yt0.statsLabel ? ` · ${esc(yt0.statsLabel)}` : " · launched 2026"} <span class="arr">→</span>`; l.hidden = false; }
   $("#totals").innerHTML = totals.map((t) => `<div class="hs" style="--accent:${t.a}"><b data-count="${t.v}">0</b><span>${t.l}</span></div>`).join("");
   // hero is visible on load, so count these up right away
   setTimeout(() => document.querySelectorAll("#totals [data-count]").forEach((el) => countUp(el)), 400);
