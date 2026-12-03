@@ -155,7 +155,7 @@ ${tags ? `\n<span class="p">$</span> ls stack/\n${tags}\n` : ""}${links ? `\n<sp
   }).join("");
 
   // Zones are hidden until rendered, so jump to a #zone link now that they exist.
-  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+  try { if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView(); } catch {}
 
   // ---------- Count-up numbers ----------
   function countUp(el) {
