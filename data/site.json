@@ -23,6 +23,10 @@
       "url": "https://www.linkedin.com/in/nimnodh-de-alwis/"
     },
     {
+      "label": "TikTok",
+      "url": "https://www.tiktok.com/@whatthezonch"
+    },
+    {
       "label": "GitHub",
       "url": "https://github.com/Nimnodh"
     }
@@ -115,7 +119,16 @@
           "detail": "Long video + Shorts + Reels"
         }
       ],
-      "platforms": []
+      "platforms": [
+        {
+          "name": "TikTok",
+          "url": "https://www.tiktok.com/@whatthezonch",
+          "followers": 4,
+          "likes": 103,
+          "posts": 9,
+          "asOf": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "this-website",
