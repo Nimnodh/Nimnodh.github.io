@@ -20,6 +20,14 @@
   document.querySelectorAll("[data-bind]").forEach((el) => { const v = site[el.dataset.bind]; if (v) el.textContent = v; });
   if (site.avatar) $("#avatar").src = site.avatar;
   $("#year").textContent = new Date().getFullYear();
+  // About photo (optional)
+  const ap = site.aboutPhoto;
+  if (ap && ap.src) {
+    $("#about-photo").innerHTML = `<a href="${esc(ap.src)}" class="lb" data-cap="${esc((ap.caption || "") + (ap.credit ? " · Photo: " + ap.credit : ""))}"><img src="${esc(ap.src)}" alt="${esc(ap.alt || "")}" loading="lazy" /></a>
+      <figcaption>${esc(ap.caption || "")}${ap.credit ? `<span>📷 ${esc(ap.credit)}</span>` : ""}</figcaption>`;
+    $("#about-photo").hidden = false;
+  }
+
   $("#skills").innerHTML = (site.skills || []).map((s) => `<li>${esc(s)}</li>`).join("");
   $("#links").innerHTML = (site.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("");
 
@@ -159,6 +167,18 @@ ${tags ? `\n<span class="p">$</span> ls stack/\n${tags}\n` : ""}${links ? `\n<sp
   // ---------- Events (newest first, upcoming highlighted) ----------
   const today = new Date().toISOString().slice(0, 10);
   const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+  // Event photos: first one is the cover, the rest a thumbnail strip; all open in the lightbox.
+  const evPhotos = (p) => {
+    const ph = (p.photos || []).length ? p.photos : p.image ? [{ src: p.image, alt: "" }] : [];
+    if (!ph.length) return "";
+    const cap = (x) => esc((x.alt || p.title) + (p.photoCredit ? " · Photo: " + p.photoCredit : ""));
+    const link = (x, cls, w) => `<a href="${esc(x.src)}" class="lb ${cls}" data-gal="${esc(p.id)}" data-cap="${cap(x)}"><img src="${esc(x.thumb || x.src)}" alt="${esc(x.alt || "")}" loading="lazy" width="${w}" /></a>`;
+    return `<figure class="ev-photos">
+      ${link(ph[0], "cover", 640)}
+      ${ph.length > 1 ? `<div class="strip">${ph.slice(1).map((x) => link(x, "", 320)).join("")}</div>` : ""}
+      ${p.photoCredit ? `<figcaption>📷 ${esc(p.photoCredit)}</figcaption>` : ""}
+    </figure>`;
+  };
   $("#ev-list").innerHTML = groups.events.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).map((p) => {
     const [y, m, d] = String(p.date || "").split("-");
     const up = (p.date || "") >= today;
@@ -171,7 +191,7 @@ ${tags ? `\n<span class="p">$</span> ls stack/\n${tags}\n` : ""}${links ? `\n<sp
         <p>${esc(p.description)}</p>
         ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">View event →</a>` : ""}
       </div>
-      ${p.image ? `<img class="pic" src="${esc(p.image)}" alt="" loading="lazy" />` : ""}
+      ${evPhotos(p)}
     </article></li>`;
   }).join("");
 
@@ -222,6 +242,27 @@ ${tags ? `\n<span class="p">$</span> ls stack/\n${tags}\n` : ""}${links ? `\n<sp
       el.addEventListener("pointerleave", () => (el.style.transform = ""));
     });
   }
+
+  // ---------- Lightbox for photos ----------
+  const box = document.createElement("div");
+  box.className = "lightbox"; box.hidden = true;
+  box.innerHTML = `<button class="lb-x" aria-label="Close">×</button><button class="lb-prev" aria-label="Previous">‹</button><img alt="" /><button class="lb-next" aria-label="Next">›</button><p></p>`;
+  document.body.appendChild(box);
+  let gal = [], gi = 0;
+  const show = () => { const a = gal[gi]; box.querySelector("img").src = a.getAttribute("href"); box.querySelector("img").alt = a.querySelector("img")?.alt || ""; box.querySelector("p").textContent = a.dataset.cap || ""; box.classList.toggle("single", gal.length < 2); };
+  const close = () => { box.hidden = true; document.body.style.overflow = ""; };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a.lb");
+    if (!a) return;
+    e.preventDefault();
+    gal = a.dataset.gal ? [...document.querySelectorAll(`a.lb[data-gal="${CSS.escape(a.dataset.gal)}"]`)] : [a];
+    gi = gal.indexOf(a); show(); box.hidden = false; document.body.style.overflow = "hidden";
+  });
+  const step = (n) => { gi = (gi + n + gal.length) % gal.length; show(); };
+  box.querySelector(".lb-prev").onclick = (e) => { e.stopPropagation(); step(-1); };
+  box.querySelector(".lb-next").onclick = (e) => { e.stopPropagation(); step(1); };
+  box.addEventListener("click", (e) => { if (e.target === box || e.target.classList.contains("lb-x")) close(); });
+  addEventListener("keydown", (e) => { if (box.hidden) return; if (e.key === "Escape") close(); if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
 
   // ---------- Starfield (drawn once, cheap) ----------
   const sc = $("#stars"), sx = sc.getContext("2d");

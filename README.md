@@ -19,6 +19,8 @@ Almost everything lives in **`data/site.json`**. Edit it on github.com (pencil i
 
 Optional on any project: `description`, `url`, `image`, `tags` (list), `repo`, `role` and `location` (events).
 
+Event photos: put compressed JPEGs in `assets/events/` and add `"photos": [{"src": "assets/events/x.jpg", "thumb": "assets/events/x-sm.jpg", "alt": "..."}]` plus an optional `"photoCredit"`. The first photo is the cover, the rest show as thumbnails, and all open full-size when clicked. `aboutPhoto` (`src`, `alt`, `caption`, `credit`) adds a photo card to About.
+
 Every `id` must be unique.
 
 ## How live stats work
