@@ -186,7 +186,7 @@
   const rs = site.robloxStudio;
   if (rs && groups.roblox.length) {
     const t = { ...(rs.fallback || {}), ...(statsFile.studio || {}) };
-    const tiles = [["TOTAL VISITS · ALL GAMES", t.visits, "y"], ["STUDIO MEMBERS", t.members, "g"], ["TOTAL FAVORITES", t.favorites, "p"], ["TOTAL LIKES", t.likes, ""]].filter(([, v]) => v);
+    const tiles = [["TOTAL VISITS", t.visits, "y"], ["STUDIO MEMBERS", t.members, "g"], ["TOTAL FAVORITES", t.favorites, "p"], ["TOTAL LIKES", t.likes, ""]].filter(([, v]) => v);
     const el = document.createElement("div");
     el.className = "rbx-studio reveal";
     el.innerHTML = `<div class="who">
