@@ -16,44 +16,53 @@ async function getJson(url) {
   return res.json();
 }
 
+// ISO 8601 duration (PT1M5S) -> seconds
+const secs = (d) => { const m = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(d || "") || []; return (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0); };
+
 async function youtube(p) {
   if (!YT_KEY) throw new Error("YT_API_KEY not set");
   const q = p.channelId ? `id=${encodeURIComponent(p.channelId)}` : `forHandle=${encodeURIComponent(p.handle)}`;
-  const data = await getJson(
-    `https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,brandingSettings&${q}&key=${YT_KEY}`
-  );
+  const data = await getJson(`https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,brandingSettings,contentDetails&${q}&key=${YT_KEY}`);
   const ch = data.items?.[0];
   if (!ch) throw new Error("channel not found");
   const s = ch.statistics;
-  // Latest 3 uploads (the uploads playlist id is the channel id with UC -> UU)
-  let latest = [];
-  try {
-    const pl = await getJson(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=3&playlistId=UU${ch.id.slice(2)}&key=${YT_KEY}`);
-    latest = (pl.items || []).map((it) => ({
-      id: it.snippet.resourceId.videoId,
-      title: it.snippet.title,
-      thumb: it.snippet.thumbnails?.high?.url || it.snippet.thumbnails?.medium?.url,
-    }));
-  } catch {}
-  // Top 3 most-viewed videos (search costs 100 quota units; 4 runs/day is well within the free 10k)
-  let top = [];
-  try {
-    const sr = await getJson(`https://www.googleapis.com/youtube/v3/search?part=id&channelId=${ch.id}&order=viewCount&type=video&maxResults=3&key=${YT_KEY}`);
-    const ids = (sr.items || []).map((x) => x.id.videoId).join(",");
-    if (ids) {
-      const vs = await getJson(`https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=${ids}&key=${YT_KEY}`);
-      top = (vs.items || []).map((v) => ({ id: v.id, title: v.snippet.title, views: Number(v.statistics.viewCount) })).sort((a, b) => b.views - a.views);
-    }
-  } catch {}
+
+  // Walk every upload (50 per page), then split long videos from Shorts.
+  // Shorts are vertical and up to 3 minutes; anything 3:00 or shorter is counted as a Short.
+  const uploads = ch.contentDetails.relatedPlaylists.uploads;
+  const ids = [];
+  let page = "";
+  do {
+    const pl = await getJson(`https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId=${uploads}&key=${YT_KEY}${page ? `&pageToken=${page}` : ""}`);
+    ids.push(...(pl.items || []).map((it) => it.contentDetails.videoId));
+    page = pl.nextPageToken || "";
+  } while (page && ids.length < 500);
+  const vids = [];
+  for (let i = 0; i < ids.length; i += 50) {
+    const vs = await getJson(`https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics,contentDetails&id=${ids.slice(i, i + 50).join(",")}&key=${YT_KEY}`);
+    vids.push(...(vs.items || []).map((v) => ({
+      id: v.id, title: v.snippet.title, views: Number(v.statistics.viewCount || 0),
+      published: v.snippet.publishedAt, short: secs(v.contentDetails.duration) <= 180,
+      thumb: v.snippet.thumbnails?.high?.url,
+    })));
+  }
+  const longs = vids.filter((v) => !v.short), shorts = vids.filter((v) => v.short);
+  const total = (a) => a.reduce((t, v) => t + v.views, 0);
+  const top3 = (a) => [...a].sort((x, y) => y.views - x.views).slice(0, 3).map(({ id, title, views }) => ({ id, title, views }));
+  const newest = [...longs].sort((x, y) => String(y.published).localeCompare(String(x.published)));
+
   return {
-    latest,
-    top,
     name: ch.snippet.title,
     image: ch.snippet.thumbnails?.high?.url || ch.snippet.thumbnails?.default?.url,
     banner: ch.brandingSettings?.image?.bannerExternalUrl ? ch.brandingSettings.image.bannerExternalUrl + "=w1280" : null,
     subscribers: s.hiddenSubscriberCount ? null : Number(s.subscriberCount),
     views: Number(s.viewCount),
     videos: Number(s.videoCount),
+    longCount: longs.length, longViews: total(longs),
+    shortCount: shorts.length, shortViews: total(shorts),
+    latest: newest.slice(0, 1).map(({ id, title, thumb }) => ({ id, title, thumb })),
+    topVideos: top3(longs),
+    topShorts: top3(shorts),
   };
 }
 

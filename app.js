@@ -47,9 +47,10 @@
   // ---------- Totals ----------
   const sum = (arr, key) => arr.reduce((t, p) => t + (stats[p.id]?.[key] || 0), 0);
   const totals = [
-    { v: sum(groups.youtube, "subscribers"), l: "YouTube subscribers", a: "var(--yt)" },
     { v: sum(groups.youtube, "views") + groups.youtube.reduce((t, p) => t + (p.platforms || []).reduce((u, x) => u + (x.views || 0), 0), 0), l: "Total views, all platforms", a: "var(--pink)" },
-    { v: sum(groups.youtube, "videos"), l: "Videos published", a: "var(--violet)" },
+    { v: sum(groups.youtube, "longCount"), l: "Videos uploaded", a: "var(--violet)" },
+    { v: sum(groups.youtube, "shortCount") + groups.youtube.reduce((t, p) => t + (p.platforms || []).reduce((u, x) => u + (x.posts || 0), 0), 0), l: "Shorts & Reels uploaded", a: "var(--cyan)" },
+    { v: sum(groups.youtube, "subscribers"), l: "YouTube subscribers", a: "var(--yt)" },
     { v: sum(groups.roblox, "visits"), l: "Game visits", a: "var(--rbx)" },
     { v: projects.length - groups.events.length, l: "Projects", a: "var(--matrix)" },
   ].filter((t) => t.v > 0).slice(0, 4);
@@ -87,7 +88,11 @@
         ${p.badge ? `<span class="ai-badge mono">✦ ${esc(p.badge)}</span>` : ""}
         <p>${esc(p.description)}</p>
         ${s.subscribers != null ? `<div class="subcount"><div class="l">Subscribers ${staleNote(s)}</div><div class="v" data-count="${s.subscribers}">0</div></div>` : ""}
-        <div class="yt-mini">${s.views ? `<div><b data-count="${s.views}">${fmt(s.views)}</b><span>Total views</span></div>` : ""}${s.videos ? `<div><b data-count="${s.videos}">${fmt(s.videos)}</b><span>Videos</span></div>` : ""}</div>
+        <div class="yt-mini">
+          ${s.longCount != null ? `<div><span class="k mono">▶ VIDEOS</span><b data-count="${s.longViews}">${fmt(s.longViews)}</b><span>views · ${fmt(s.longCount)} uploaded</span></div>` : ""}
+          ${s.shortCount != null ? `<div><span class="k mono">⚡ SHORTS</span><b data-count="${s.shortViews}">${fmt(s.shortViews)}</b><span>views · ${fmt(s.shortCount)} uploaded</span></div>` : ""}
+          ${s.longCount == null && s.views ? `<div><b data-count="${s.views}">${fmt(s.views)}</b><span>Total views</span></div>` : ""}
+        </div>
         <a class="btn-sub" href="${esc(sub)}" target="_blank" rel="noopener">Subscribe</a>
       </div>
       ${p.pipeline ? `<div class="yt-extra"><div class="yt-latest-h mono">How it's made</div><ol class="pipeline">${p.pipeline.map((st, i) => `<li><span class="n mono">${String(i + 1).padStart(2, "0")}</span><b>${esc(st.step)}</b><span>${esc(st.detail || "")}</span></li>`).join("")}</ol></div>` : ""}
@@ -95,7 +100,7 @@
         <a class="plat yt" href="${esc(p.url)}" target="_blank" rel="noopener"><span class="pn">YouTube</span><b>${fmt(s.views)}</b><span>views · ${fmt(s.subscribers)} subs</span></a>
         ${p.platforms.map((x) => `<a class="plat ${esc((x.name || "").toLowerCase())}" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="pn">${esc(x.name)}</span><b>${x.views ? fmt(x.views) : x.followers ? fmt(x.followers) : "→"}</b><span>${x.views ? "views" : x.followers ? "followers" : "Follow"}${x.views && x.followers ? ` · ${fmt(x.followers)} followers` : ""}</span></a>`).join("")}
       </div></div>` : ""}
-      ${(s.top || []).length ? `<div class="yt-extra"><div class="yt-latest-h mono">Most viewed</div><div class="yt-row">${s.top.map((v, i) => `<a class="yt-vid" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><span class="thumb"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy" /><span class="rank">#${i + 1}</span><span class="vc">${fmt(v.views)} views</span></span><span>${esc(v.title)}</span></a>`).join("")}</div></div>` : ""}
+      ${[["Most viewed videos", s.topVideos, "watch?v="], ["Most viewed Shorts", s.topShorts, "shorts/"]].filter(([, l]) => (l || []).length).map(([h, list, path]) => `<div class="yt-extra"><div class="yt-latest-h mono">${h}</div><div class="yt-row">${list.map((v, i) => `<a class="yt-vid" href="https://www.youtube.com/${path}${esc(v.id)}" target="_blank" rel="noopener"><span class="thumb"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy" /><span class="rank">#${i + 1}</span><span class="vc">${fmt(v.views)} views</span></span><span>${esc(v.title)}</span></a>`).join("")}</div></div>`).join("")}
     </article>`;
   }).join("");
 

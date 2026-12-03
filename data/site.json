@@ -45,25 +45,31 @@
             "id": "WvE89GLYEEA",
             "title": "What If You Never Slept Again? (Day by Day)",
             "thumb": "https://i.ytimg.com/vi/WvE89GLYEEA/hqdefault.jpg"
-          },
-          {
-            "id": "Kw6C_w9upcM",
-            "title": "What If EVERYONE Called in Sick for GTA 6?",
-            "thumb": "https://i.ytimg.com/vi/Kw6C_w9upcM/hqdefault.jpg"
-          },
-          {
-            "id": "fwonpadwIFI",
-            "title": "What If All 8 Billion People Moved to Australia?",
-            "thumb": "https://i.ytimg.com/vi/fwonpadwIFI/hqdefault.jpg"
           }
         ],
         "views": 18118,
-        "top": [
+        "longCount": 3,
+        "longViews": 12120,
+        "shortCount": 13,
+        "shortViews": 5624,
+        "topVideos": [
           {
             "id": "fwonpadwIFI",
             "title": "What If All 8 Billion People Moved to Australia?",
             "views": 12000
           },
+          {
+            "id": "Kw6C_w9upcM",
+            "title": "What If EVERYONE Called in Sick for GTA 6?",
+            "views": 71
+          },
+          {
+            "id": "WvE89GLYEEA",
+            "title": "What If You Never Slept Again? (Day by Day)",
+            "views": 49
+          }
+        ],
+        "topShorts": [
           {
             "id": "jyRLIaZvIT0",
             "title": "What Happens to Earth If We ALL Leave? 🌍",
@@ -72,6 +78,11 @@
           {
             "id": "PH9Je88XpVU",
             "title": "Day 3 With No Sleep: You Start Seeing Things 👀",
+            "views": 1000
+          },
+          {
+            "id": "Er305SV64qo",
+            "title": "Could All 8 Billion People Fit in Australia?",
             "views": 1000
           }
         ]
