@@ -185,6 +185,7 @@ ${tags ? `\n<span class="p">$</span> ls stack/\n${tags}\n` : ""}${links ? `\n<sp
       ${(p.points || []).length ? `<ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>
     </li>`).join("");
   $("#experience").hidden = !groups.experience.length;
+  $("#certs").innerHTML = (site.certifications || []).map((c) => `<li class="reveal"><b>${esc(c.name)}</b><span>${esc(c.issuer || "")}${c.date ? " · " + esc(c.date) : ""}</span></li>`).join("");
 
   // ---------- Count-up numbers ----------
   function countUp(el) {

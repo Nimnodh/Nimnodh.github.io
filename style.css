@@ -181,6 +181,12 @@ h3 { font-family: var(--display); font-size: 20px; margin-bottom: 16px; }
 .exp ul { margin: 12px 0 0 18px; color: var(--muted); font-size: 14px; display: grid; gap: 4px; }
 @media (max-width: 700px) { .exp { grid-template-columns: 1fr; gap: 6px; padding: 20px; } }
 
+.cert-h { margin: 40px 0 14px; font-size: 20px; }
+.certs { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px; }
+.certs li { padding: 14px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass); display: flex; flex-direction: column; gap: 2px; }
+.certs b { font-size: 15px; font-weight: 600; }
+.certs span { font-size: 13px; color: var(--muted); }
+
 /* ============ Zone picker ============ */
 .lead { color: var(--muted); font-size: 18px; margin: -18px 0 24px; }
 .zone-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }

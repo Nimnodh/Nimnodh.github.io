@@ -338,7 +338,54 @@
         "Organised a beach cleanup with 28 volunteers",
         "Worked on Interact District projects with other schools"
       ]
+    },
+    {
+      "id": "hex",
+      "type": "event",
+      "title": "HEX High: South Asia Intensive Future Skills Program",
+      "date": "2025-09-15",
+      "location": "RMIT University",
+      "role": "Completed",
+      "description": "An intensive future-skills and entrepreneurship program run with RMIT University."
     }
   ],
-  "statsUpdated": "2026-12-03"
+  "statsUpdated": "2026-12-03",
+  "certifications": [
+    {
+      "name": "NASA Advanced Space Academy, Graduate",
+      "issuer": "U.S. Space & Rocket Center",
+      "date": "Jun 2025"
+    },
+    {
+      "name": "HEX High South Asia Intensive Future Skills Program",
+      "issuer": "RMIT University",
+      "date": "Sep 2025"
+    },
+    {
+      "name": "Gemini for Google Workspace Specialization",
+      "issuer": "Google Cloud"
+    },
+    {
+      "name": "Digital Transformation with Google Cloud",
+      "issuer": "Google Cloud"
+    },
+    {
+      "name": "Best of Next '25",
+      "issuer": "Google Cloud Asia Pacific"
+    },
+    {
+      "name": "Robotics Program (Line Follower Robot and Plotter)",
+      "issuer": "makeAsimo",
+      "date": "Aug 2019"
+    },
+    {
+      "name": "Makerspace Program: 8-Week Robotics Intensive",
+      "issuer": "American Center Colombo",
+      "date": "Jun 2019"
+    },
+    {
+      "name": "Cambridge IGCSE",
+      "issuer": "Cambridge Assessment International Education"
+    }
+  ]
 }
