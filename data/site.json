@@ -298,7 +298,8 @@
         }
       ],
       "photoCredit": "Space Camp and personal photos",
-      "photoLayout": "grid"
+      "photoLayout": "grid",
+      "mark": "NASA"
     },
     {
       "id": "icia",
@@ -334,7 +335,8 @@
           "thumb": "assets/events/icia-final-setup-sm.jpg",
           "alt": "The GROWSMART finals setup with its project poster"
         }
-      ]
+      ],
+      "mark": "ICIA"
     },
     {
       "id": "icia-nat",
@@ -366,7 +368,8 @@
           "alt": "Receiving certificates at the ICIA Sri Lanka National Selections"
         }
       ],
-      "photoCredit": "Meu Labs and personal photos"
+      "photoCredit": "Meu Labs and personal photos",
+      "mark": "ICIA"
     },
     {
       "id": "dofe",
@@ -375,7 +378,35 @@
       "date": "2026-06-15",
       "location": "Sri Lanka",
       "role": "Gold, Silver & Bronze",
-      "description": "Completed all three levels, including sailing, teaching Python and 3D modelling, hiking the Pekoe Trail and a residential volunteer stay at Child Action Lanka."
+      "description": "Completed all three levels, including sailing, teaching Python and 3D modelling, hiking the Pekoe Trail and a residential volunteer stay at Child Action Lanka.",
+      "photos": [
+        {
+          "src": "assets/events/dofe-team.jpg",
+          "thumb": "assets/events/dofe-team-sm.jpg",
+          "alt": "Nimnodh with the DofE expedition team at the Flying Ravana viewpoint, Ella"
+        },
+        {
+          "src": "assets/events/dofe-bridge.jpg",
+          "thumb": "assets/events/dofe-bridge-sm.jpg",
+          "alt": "Hiking along the railway line through the hill country tea estates"
+        },
+        {
+          "src": "assets/events/dofe-demodara.jpg",
+          "thumb": "assets/events/dofe-demodara-sm.jpg",
+          "alt": "The expedition team at Demodara railway station"
+        },
+        {
+          "src": "assets/events/dofe-service.jpg",
+          "thumb": "assets/events/dofe-service-sm.jpg",
+          "alt": "Repainting children's furniture during voluntary service"
+        },
+        {
+          "src": "assets/events/dofe-sailing.jpg",
+          "thumb": "assets/events/dofe-sailing-sm.jpg",
+          "alt": "Nimnodh with a Ceylon Motor Yacht Club Stage 2 Beginner Sailing certificate"
+        }
+      ],
+      "logo": "assets/events/dofe-logo.png"
     },
     {
       "id": "fobisia",
@@ -384,7 +415,8 @@
       "date": "2023-12-15",
       "location": "Online",
       "role": "Certificate of Merit",
-      "description": "Completed all levels of the cryptography and logic challenge in a field of 17,000+ students."
+      "description": "Completed all levels of the cryptography and logic challenge in a field of 17,000+ students.",
+      "mark": "FOBISIA"
     },
     {
       "id": "rise",
@@ -464,7 +496,8 @@
           "alt": "Nimnodh with fellow students and RMIT staff, holding certificates"
         }
       ],
-      "photoCredit": "Yasansha Edirisinghe Photography"
+      "photoCredit": "Yasansha Edirisinghe Photography",
+      "mark": "HEX"
     }
   ],
   "statsUpdated": "2026-12-03",

@@ -181,7 +181,8 @@ ${tags ? `\n<span class="p">$</span> ls stack/\n${tags}\n` : ""}${links ? `\n<sp
   $("#ev-list").innerHTML = groups.events.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).map((p) => {
     const [y, m, d] = String(p.date || "").split("-");
     const up = (p.date || "") >= today;
-    return `<li class="ev reveal ${up ? "upcoming" : ""}"><article class="pass">
+    const wm = p.logo ? `<img class="ev-wm logo" src="${esc(p.logo)}" alt="" aria-hidden="true" />` : p.mark ? `<span class="ev-wm mark" aria-hidden="true">${esc(p.mark)}</span>` : "";
+    return `<li class="ev reveal ${up ? "upcoming" : ""}"><article class="pass">${wm}
       <div class="date"><span class="d">${esc(d ? +d : "")}</span><span class="m">${esc(months[+m - 1] || "")}</span><span class="y">${esc(y || "")}</span></div>
       <div class="info">
         <span class="role ${up ? "up" : ""}">${up ? "Upcoming · " : ""}${esc(p.role || "Attended")}</span>

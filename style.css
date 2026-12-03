@@ -373,6 +373,10 @@ h3 { font-family: var(--display); font-size: 20px; margin-bottom: 16px; }
 .ev.upcoming::before { background: #fbbf24; animation: pulse 2s infinite; }
 .pass { display: grid; grid-template-columns: 150px 1fr auto; background: linear-gradient(120deg, #1f160b, #17110a); border: 1px solid rgba(251,191,36,.25); border-radius: 18px; overflow: hidden; transition: transform .25s, box-shadow .25s; }
 .pass:hover { transform: translateX(6px); box-shadow: 0 20px 50px -20px #fb923c; }
+.pass { position: relative; isolation: isolate; }
+.ev-wm { position: absolute; z-index: -1; pointer-events: none; user-select: none; }
+.ev-wm.logo { top: 18px; right: 22px; width: min(340px, 38%); opacity: .13; filter: grayscale(1) brightness(0) invert(1); }
+.ev-wm.mark { top: 2px; right: 18px; font: 700 clamp(56px, 9vw, 112px)/1 var(--display); letter-spacing: -.02em; color: transparent; -webkit-text-stroke: 1.5px rgba(251,191,36,.22); }
 .pass .date { display: grid; place-content: center; text-align: center; padding: 20px; background: linear-gradient(160deg, #fbbf24, #f97316); color: #1a1206; position: relative; }
 .pass .date::after { content: ""; position: absolute; right: -1px; top: 10px; bottom: 10px; border-right: 3px dotted #120c06; }
 .pass .date .d { font-family: var(--display); font-size: 42px; font-weight: 700; line-height: 1; }
@@ -482,4 +486,9 @@ h3 { font-family: var(--display); font-size: 20px; margin-bottom: 16px; }
   .ev-photos .reel a { height: 150px; }
   .ev-photos .reel.bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 130px; }
   .lightbox { padding: 50px 10px 70px; }
+}
+
+@media (max-width: 720px) {
+  .ev-wm.logo { width: 46%; top: auto; bottom: auto; top: 70px; right: 12px; }
+  .ev-wm.mark { top: 64px; font-size: 54px; right: 12px; }
 }
