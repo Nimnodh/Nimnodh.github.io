@@ -35,8 +35,19 @@ async function youtube(p) {
       thumb: it.snippet.thumbnails?.high?.url || it.snippet.thumbnails?.medium?.url,
     }));
   } catch {}
+  // Top 3 most-viewed videos (search costs 100 quota units; 4 runs/day is well within the free 10k)
+  let top = [];
+  try {
+    const sr = await getJson(`https://www.googleapis.com/youtube/v3/search?part=id&channelId=${ch.id}&order=viewCount&type=video&maxResults=3&key=${YT_KEY}`);
+    const ids = (sr.items || []).map((x) => x.id.videoId).join(",");
+    if (ids) {
+      const vs = await getJson(`https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=${ids}&key=${YT_KEY}`);
+      top = (vs.items || []).map((v) => ({ id: v.id, title: v.snippet.title, views: Number(v.statistics.viewCount) })).sort((a, b) => b.views - a.views);
+    }
+  } catch {}
   return {
     latest,
+    top,
     name: ch.snippet.title,
     image: ch.snippet.thumbnails?.high?.url || ch.snippet.thumbnails?.default?.url,
     banner: ch.brandingSettings?.image?.bannerExternalUrl ? ch.brandingSettings.image.bannerExternalUrl + "=w1280" : null,

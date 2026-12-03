@@ -237,11 +237,29 @@ h3 { font-family: var(--display); font-size: 20px; margin-bottom: 16px; }
 .yt-mini div { padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.04); }
 .yt-mini b { display: block; font-family: var(--display); font-size: 22px; }
 .yt-mini span { font-size: 12px; color: var(--muted); }
+.ai-badge { align-self: flex-start; font-size: 12px; padding: 6px 12px; border-radius: 999px; color: #fff; background: linear-gradient(90deg, #d97757, #b55ae0); box-shadow: 0 0 24px -6px #d97757; }
+.yt-extra { grid-column: 1 / -1; padding: 24px 28px; border-top: 1px solid rgba(255,255,255,.07); }
+.pipeline { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; counter-reset: s; }
+.pipeline li { position: relative; padding: 14px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07); display: flex; flex-direction: column; gap: 4px; }
+.pipeline li:not(:last-child)::after { content: "→"; position: absolute; right: -10px; top: 50%; transform: translateY(-50%); color: var(--yt); font-weight: 700; z-index: 1; }
+.pipeline .n { font-size: 11px; color: #ff8a8a; }
+.pipeline b { font-family: var(--display); font-size: 16px; }
+.pipeline span:last-child { font-size: 12px; color: var(--muted); }
+.platforms { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.plat { padding: 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.03); display: flex; flex-direction: column; gap: 2px; transition: transform .2s, border-color .2s; --c: #fff; }
+.plat:hover { transform: translateY(-3px); border-color: var(--c); }
+.plat .pn { font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
+.plat b { font-family: var(--display); font-size: 28px; }
+.plat span:last-child { font-size: 12px; color: var(--muted); }
+.plat.yt { --c: #ff4d4d; } .plat.instagram { --c: #f472b6; } .plat.tiktok { --c: #22d3ee; } .plat.facebook { --c: #60a5fa; }
+.yt-vid .thumb { position: relative; display: block; border-radius: 12px; overflow: hidden; }
+.yt-vid .rank { position: absolute; top: 8px; left: 8px; font: 700 12px var(--mono); background: var(--yt); color: #fff; padding: 3px 8px; border-radius: 6px; }
+.yt-vid .vc { position: absolute; bottom: 8px; right: 8px; font: 12px var(--mono); background: rgba(0,0,0,.8); color: #fff; padding: 3px 8px; border-radius: 6px; }
 .yt-latest { grid-column: 1 / -1; padding: 22px 28px 28px; border-top: 1px solid rgba(255,255,255,.07); }
 .yt-latest-h { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: #ff8a8a; margin-bottom: 14px; }
 .yt-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
 .yt-vid { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; }
-.yt-vid img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 12px; transition: transform .3s; }
+.yt-vid img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 12px; transition: transform .3s; }
 .yt-vid:hover img { transform: scale(1.03); }
 .btn-sub { align-self: flex-start; background: var(--yt); color: #fff; font-weight: 700; padding: 12px 22px; border-radius: 999px; transition: .2s; }
 .btn-sub:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -8px var(--yt); }

@@ -33,7 +33,7 @@
       "type": "youtube",
       "title": "What The Zonch",
       "handle": "@WhatTheZonch",
-      "description": "Asking dumb questions. Smartly. 3D-animated \"what if\" videos, like what if everyone moved to Australia, or what if you never slept again.",
+      "description": "Asking dumb questions. Smartly. A 3D-animated \"what if\" channel run by an end-to-end AI workflow I designed and keep testing with Claude and Claude Skills. Each topic becomes a long video plus a batch of Shorts and Reels, published across platforms.",
       "url": "https://www.youtube.com/@WhatTheZonch",
       "fallback": {
         "subscribers": 42,
@@ -56,9 +56,55 @@
             "title": "What If All 8 Billion People Moved to Australia?",
             "thumb": "https://i.ytimg.com/vi/fwonpadwIFI/hqdefault.jpg"
           }
+        ],
+        "views": 18118,
+        "top": [
+          {
+            "id": "fwonpadwIFI",
+            "title": "What If All 8 Billion People Moved to Australia?",
+            "views": 12000
+          },
+          {
+            "id": "jyRLIaZvIT0",
+            "title": "What Happens to Earth If We ALL Leave? 🌍",
+            "views": 1300
+          },
+          {
+            "id": "PH9Je88XpVU",
+            "title": "Day 3 With No Sleep: You Start Seeing Things 👀",
+            "views": 1000
+          }
         ]
       },
-      "channelId": "UCqx9A08CutawbNJcD9ebJsw"
+      "channelId": "UCqx9A08CutawbNJcD9ebJsw",
+      "badge": "Fully AI-automated pipeline · built with Claude",
+      "pipeline": [
+        {
+          "step": "Idea & script",
+          "detail": "A \"what if\" question, researched and written with Claude"
+        },
+        {
+          "step": "Voiceover",
+          "detail": "Narration, timed line by line"
+        },
+        {
+          "step": "Shot plan",
+          "detail": "Each line mapped to a 3D shot"
+        },
+        {
+          "step": "3D scenes",
+          "detail": "Low-poly sets, characters, HUD counters"
+        },
+        {
+          "step": "Render",
+          "detail": "Stills check, full render, voice mixed in"
+        },
+        {
+          "step": "Publish",
+          "detail": "Long video + Shorts + Reels"
+        }
+      ],
+      "platforms": []
     },
     {
       "id": "this-website",
