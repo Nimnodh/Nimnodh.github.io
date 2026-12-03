@@ -562,5 +562,5 @@ html, body { overflow-x: clip; }
 
 /* Organisation logos on experience cards */
 .exp .what { position: relative; }
-.exp-logo { float: right; width: 64px; height: 64px; border-radius: 14px; object-fit: cover; margin: 0 0 10px 16px; border: 1px solid var(--line); box-shadow: 0 10px 30px -12px rgba(0,0,0,.8); }
-@media (max-width: 700px) { .exp-logo { width: 52px; height: 52px; border-radius: 12px; } }
+.exp-logo { float: right; width: 84px; height: 84px; border-radius: 14px; object-fit: cover; margin: 0 0 10px 16px; border: 1px solid var(--line); box-shadow: 0 10px 30px -12px rgba(0,0,0,.8); }
+@media (max-width: 700px) { .exp-logo { width: 64px; height: 64px; border-radius: 12px; } }
