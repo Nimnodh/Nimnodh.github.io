@@ -190,7 +190,9 @@
         "MicroPython",
         "Fusion 360",
         "Embedded"
-      ]
+      ],
+      "image": "assets/line-follower-circuit.jpg",
+      "imageIsLogo": true
     },
     {
       "id": "growsmart",
