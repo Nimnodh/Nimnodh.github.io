@@ -172,11 +172,10 @@ ${tags ? `\n<span class="p">$</span> ls stack/\n${tags}\n` : ""}${links ? `\n<sp
     const ph = (p.photos || []).length ? p.photos : p.image ? [{ src: p.image, alt: "" }] : [];
     if (!ph.length) return "";
     const cap = (x) => esc((x.alt || p.title) + (p.photoCredit ? " · Photo: " + p.photoCredit : ""));
-    const link = (x, cls, w) => `<a href="${esc(x.src)}" class="lb ${cls}" data-gal="${esc(p.id)}" data-cap="${cap(x)}"><img src="${esc(x.thumb || x.src)}" alt="${esc(x.alt || "")}" loading="lazy" width="${w}" /></a>`;
+    const link = (x, cls, w) => `<a href="${esc(x.src)}" class="lb ${cls}" data-gal="${esc(p.id)}" data-cap="${cap(x)}"><img src="${esc(x.thumb || x.src)}" alt="${esc(x.alt || "")}" loading="lazy" /></a>`;
     return `<figure class="ev-photos">
-      ${link(ph[0], "cover", 640)}
-      ${ph.length > 1 ? `<div class="strip">${ph.slice(1).map((x) => link(x, "", 320)).join("")}</div>` : ""}
-      ${p.photoCredit ? `<figcaption>📷 ${esc(p.photoCredit)}</figcaption>` : ""}
+      <div class="reel ${p.photoLayout === "grid" ? "bento" : ""}">${ph.map((x, i) => link(x, i === 0 ? "first" : "", 480)).join("")}</div>
+      <figcaption><span>${ph.length} photo${ph.length > 1 ? "s" : ""} · click to view</span>${p.photoCredit ? `<span>📷 ${esc(p.photoCredit)}</span>` : ""}</figcaption>
     </figure>`;
   };
   $("#ev-list").innerHTML = groups.events.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).map((p) => {
