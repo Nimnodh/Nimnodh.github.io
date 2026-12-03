@@ -309,7 +309,12 @@ h3 { font-family: var(--display); font-size: 20px; margin-bottom: 16px; }
 .rbx-card:hover { transform: translateY(-4px); box-shadow: 0 14px 0 #0b1330, 0 30px 60px -20px var(--rbx); }
 .rbx-card .shot { position: relative; aspect-ratio: 16 / 9; background: #0b1330; }
 .rbx-card .shot .backdrop { position: absolute; inset: -30px; background: center / cover no-repeat; filter: blur(26px) brightness(.55) saturate(1.2); display: none; }
-.rbx-card .shot img.thumb { position: relative; width: 100%; height: 100%; object-fit: cover; }
+.rbx-card .shot img.thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease; }
+.rbx-card .shot img.thumb.on { opacity: 1; }
+.rbx-card .shot .backdrop { opacity: 0; transition: opacity 1s ease; }
+.rbx-card .shot .backdrop.on { opacity: 1; }
+.rbx-card .shot img.ico { z-index: 1; }
+.score:has(> div:nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); }
 .rbx-card .shot img.ico { position: absolute; left: 18px; bottom: -34px; width: 76px; height: 76px; border-radius: 16px; border: 4px solid #111a33; box-shadow: 0 6px 0 #0b1330; object-fit: cover; }
 .rbx-card .online { position: absolute; top: 14px; right: 14px; font: 9px "Press Start 2P", monospace; color: #fff; background: rgba(0,0,0,.65); padding: 8px 10px; border-radius: 8px; display: flex; gap: 8px; align-items: center; }
 .rbx-card .online::before { content: ""; width: 8px; height: 8px; background: #22c55e; border-radius: 2px; animation: blink 1s steps(1) infinite; }

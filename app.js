@@ -155,13 +155,15 @@
   $("#rbx-list").innerHTML = groups.roblox.map((p) => {
     const s = stats[p.id] || {};
     const thumb = p.image || s.image || "assets/rbx-placeholder.svg";
+    const imgs = p.image ? [p.image] : (s.images || []).length ? s.images : [thumb];
+    const live = s.playing > 0; // only show players online when someone is actually playing
     const icon = s.icon || p.icon || "assets/rbx-icon.svg";
     const url = p.url || (p.placeId ? `https://www.roblox.com/games/${p.placeId}` : "#");
     return `<article class="rbx-card reveal">
       <div class="shot">
-        <span class="backdrop" style="background-image:url('${esc(thumb)}')"></span>
-        <img class="thumb" src="${esc(thumb)}" alt="${esc(p.title)} thumbnail" loading="lazy" />
-        <span class="online">${fmt(s.playing ?? 0)} ONLINE</span>
+        ${imgs.map((src, i) => `<span class="backdrop${i ? "" : " on"}" style="background-image:url('${esc(src)}')"></span>`).join("")}
+        ${imgs.map((src, i) => `<img class="thumb${i ? "" : " on"}" src="${esc(src)}" alt="${i ? "" : esc(p.title) + " thumbnail"}" loading="lazy" />`).join("")}
+        ${live ? `<span class="online">${fmt(s.playing)} ONLINE</span>` : ""}
         <img class="ico" src="${esc(icon)}" alt="" loading="lazy" />
       </div>
       <div class="inner">
@@ -170,7 +172,7 @@
         <p>${esc(p.description)}</p>
         <div class="score">
           <div><div class="l">VISITS</div><div class="v y" data-count="${s.visits ?? ""}">${fmt(s.visits)}</div></div>
-          <div><div class="l">PLAYING</div><div class="v g" data-count="${s.playing ?? ""}">${fmt(s.playing)}</div></div>
+          ${live ? `<div><div class="l">PLAYING</div><div class="v g" data-count="${s.playing}">${fmt(s.playing)}</div></div>` : ""}
           <div><div class="l">FAVORITES</div><div class="v p" data-count="${s.favorites ?? ""}">${fmt(s.favorites)}</div></div>
           <div><div class="l">LIKES</div><div class="v">${s.likePct == null ? "—" : s.likePct + "%"}</div></div>
         </div>
@@ -179,6 +181,19 @@
       </div>
     </article>`;
   }).join("");
+
+  // Rotate through each game's thumbnails (crossfade), pausing while off screen
+  document.querySelectorAll(".rbx-card .shot").forEach((shot) => {
+    const imgs = shot.querySelectorAll("img.thumb"), bds = shot.querySelectorAll(".backdrop");
+    if (imgs.length < 2) return;
+    let i = 0, visible = false;
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(shot);
+    const show = (n, on) => { imgs[n].classList.toggle("on", on); bds[n]?.classList.toggle("on", on); };
+    setInterval(() => {
+      if (!visible || document.hidden) return;
+      show(i, false); i = (i + 1) % imgs.length; show(i, true);
+    }, 4500);
+  });
 
   // ---------- Code ----------
   $("#code-list").innerHTML = groups.code.map((p) => {

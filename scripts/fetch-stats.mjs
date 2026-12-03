@@ -76,7 +76,7 @@ async function roblox(p) {
   const [games, votes, thumbs, icons] = await Promise.all([
     getJson(`https://games.roblox.com/v1/games?universeIds=${universeId}`),
     getJson(`https://games.roblox.com/v1/games/votes?universeIds=${universeId}`).catch(() => null),
-    getJson(`https://thumbnails.roblox.com/v1/games/multiget/thumbnails?universeIds=${universeId}&countPerUniverse=1&size=768x432&format=Png`).catch(() => null),
+    getJson(`https://thumbnails.roblox.com/v1/games/multiget/thumbnails?universeIds=${universeId}&countPerUniverse=10&size=768x432&format=Png`).catch(() => null),
     getJson(`https://thumbnails.roblox.com/v1/games/icons?universeIds=${universeId}&size=512x512&format=Png`).catch(() => null),
   ]);
   const g = games.data?.[0];
@@ -86,6 +86,7 @@ async function roblox(p) {
   return {
     name: g.name,
     image: thumbs?.data?.[0]?.thumbnails?.[0]?.imageUrl || null,
+    images: (thumbs?.data?.[0]?.thumbnails || []).filter((t) => t.state === "Completed" && t.imageUrl).map((t) => t.imageUrl),
     icon: icons?.data?.[0]?.imageUrl || null,
     visits: g.visits,
     playing: g.playing,
