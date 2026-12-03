@@ -191,6 +191,33 @@
       "genre": "Incremental Simulator",
       "launched": "2026-09-16",
       "description": "A cyberpunk idle empire builder. Run missions, buy ventures that earn while you're offline, collect operatives and fight for the city with your syndicate, including a weekly 35-minute Deterrence battle between two syndicates.",
+      "highlights": [
+        {
+          "v": "226",
+          "l": "peak daily players"
+        },
+        {
+          "v": "520+ hrs",
+          "l": "total playtime"
+        },
+        {
+          "v": "2,000+",
+          "l": "play sessions"
+        },
+        {
+          "v": "21 min",
+          "l": "avg playtime / user"
+        },
+        {
+          "v": "166K",
+          "l": "ad impressions"
+        },
+        {
+          "v": "2.2%",
+          "l": "ad click-through"
+        }
+      ],
+      "highlightsNote": "Roblox Creator Analytics, Sep 16 to Dec 2, 2026. The peak came from a 10-day sponsored ads test in October.",
       "fallback": {
         "name": "Idle Cyber Empire",
         "visits": 2123,
