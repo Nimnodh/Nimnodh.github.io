@@ -170,17 +170,35 @@
         <h3>${esc(s.name || p.title)} ${staleNote(s)}</h3>
         ${p.studio || p.genre ? `<div class="rbx-meta">${[p.studio && "by " + esc(p.studio), p.genre && esc(p.genre), p.launched && "launched " + esc(dfmt(p.launched))].filter(Boolean).join(" · ")}</div>` : ""}
         <p>${esc(p.description)}</p>
-        <div class="score">
+        ${p.hideScore ? "" : `<div class="score">
           <div><div class="l">VISITS</div><div class="v y" data-count="${s.visits ?? ""}">${fmt(s.visits)}</div></div>
           ${live ? `<div><div class="l">PLAYING</div><div class="v g" data-count="${s.playing}">${fmt(s.playing)}</div></div>` : ""}
           <div><div class="l">FAVORITES</div><div class="v p" data-count="${s.favorites ?? ""}">${fmt(s.favorites)}</div></div>
           <div><div class="l">LIKES</div><div class="v">${s.likePct == null ? "—" : s.likePct + "%"}</div></div>
-        </div>
+        </div>`}
         ${(p.highlights || []).length ? `<div class="rbx-hl">${p.highlights.map((h) => `<div><b>${esc(h.v)}</b><span>${esc(h.l)}</span></div>`).join("")}</div>${p.highlightsNote ? `<div class="rbx-note">${esc(p.highlightsNote)}</div>` : ""}` : ""}
         <a class="btn-play" href="${esc(url)}" target="_blank" rel="noopener">▶ PLAY</a>
       </div>
     </article>`;
   }).join("");
+
+  // Studio banner: totals across every game the studio has made
+  const rs = site.robloxStudio;
+  if (rs && groups.roblox.length) {
+    const t = { ...(rs.fallback || {}), ...(statsFile.studio || {}) };
+    const tiles = [["TOTAL VISITS", t.visits, "y"], ["GROUP MEMBERS", t.members, "g"], ["FAVORITES", t.favorites, "p"], ["LIKES", t.likes, ""]].filter(([, v]) => v);
+    const el = document.createElement("div");
+    el.className = "rbx-studio reveal";
+    el.innerHTML = `<div class="who">
+        ${t.icon ? `<img src="${esc(t.icon)}" alt="${esc(rs.name)} logo" loading="lazy" />` : ""}
+        <div><div class="l">MY STUDIO${rs.since ? " · SINCE " + esc(rs.since) : ""}</div><h3>${esc(rs.name)}</h3><p>${esc(rs.tagline || "")}</p>
+        ${t.top ? `<p class="best">🏆 Biggest hit: <b>${esc(rs.best || t.top.name)}</b> · ${fmt(t.top.visits)} visits</p>` : ""}</div>
+      </div>
+      <div class="score">${tiles.map(([l, v, c]) => `<div><div class="l">${l}</div><div class="v ${c}" data-count="${v}">${fmt(v)}</div></div>`).join("")}</div>
+      ${rs.url ? `<a class="studio-link mono" href="${esc(rs.url)}" target="_blank" rel="noopener">View studio on Roblox →</a>` : ""}
+      <div class="rbx-note">Totals across ${t.games || "all"} experiences, including older and archived games.</div>`;
+    $("#rbx-list").before(el);
+  }
 
   // Rotate through each game's thumbnails (crossfade), pausing while off screen
   document.querySelectorAll(".rbx-card .shot").forEach((shot) => {

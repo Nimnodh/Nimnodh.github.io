@@ -40,6 +40,50 @@
       "url": "https://github.com/Nimnodh"
     }
   ],
+  "robloxStudio": {
+    "name": "Amble Studios",
+    "groupId": 8171199,
+    "url": "https://www.roblox.com/communities/8171199/Amble-Studios",
+    "since": "2020",
+    "tagline": "My Roblox studio, which I founded and own. I've been building and publishing games under it since 2020.",
+    "best": "Astral Clicker",
+    "universeIds": [
+      10766728340,
+      2102215359,
+      2106323872,
+      2253159617,
+      2403922054,
+      2102279474,
+      10766309030,
+      10765649990,
+      2827667037,
+      6299042563,
+      2119730335,
+      2310627572,
+      2785522108,
+      2827382739,
+      2874334729,
+      2900858412,
+      3163087234,
+      3163092052,
+      3163078120,
+      3187672454,
+      6301377780,
+      2311573074
+    ],
+    "fallback": {
+      "visits": 67373,
+      "favorites": 209,
+      "likes": 135,
+      "games": 22,
+      "members": 1478,
+      "icon": "https://tr.rbxcdn.com/180DAY-1041a06c4d3e2fca26d9a0967105f9f1/150/150/Image/Png/noFilter",
+      "top": {
+        "name": "Astral Clicker",
+        "visits": 64622
+      }
+    }
+  },
   "projects": [
     {
       "id": "what-the-zonch",
@@ -234,7 +278,8 @@
           "https://tr.rbxcdn.com/180DAY-c5ca9e498cd4fbf7b58be76bc59dc0fa/768/432/Image/Png/noFilter"
         ],
         "icon": "https://tr.rbxcdn.com/180DAY-af2757ebd376ed04d80359f2285b55dd/512/512/Image/Png/noFilter"
-      }
+      },
+      "hideScore": true
     },
     {
       "id": "line-follower",

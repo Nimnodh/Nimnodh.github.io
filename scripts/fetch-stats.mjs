@@ -116,5 +116,36 @@ for (const p of site.projects) {
     console.warn(`✗ ${p.id}: ${e.message}`);
   }
 }
+// Roblox studio totals: every experience listed (public, private and archived)
+async function studio(st) {
+  const ids = st.universeIds.join(",");
+  const [games, votes, group, icon] = await Promise.all([
+    getJson(`https://games.roblox.com/v1/games?universeIds=${ids}`),
+    getJson(`https://games.roblox.com/v1/games/votes?universeIds=${ids}`).catch(() => null),
+    st.groupId ? getJson(`https://groups.roblox.com/v1/groups/${st.groupId}`).catch(() => null) : null,
+    st.groupId ? getJson(`https://thumbnails.roblox.com/v1/groups/icons?groupIds=${st.groupId}&size=150x150&format=Png`).catch(() => null) : null,
+  ]);
+  const g = games.data || [];
+  if (!g.length) throw new Error("no games found");
+  const sum = (list, k) => list.reduce((a, x) => a + (x[k] || 0), 0);
+  const top = [...g].sort((a, b) => b.visits - a.visits)[0];
+  return {
+    visits: sum(g, "visits"),
+    favorites: sum(g, "favoritedCount"),
+    likes: votes ? sum(votes.data || [], "upVotes") : null,
+    games: g.length,
+    members: group?.memberCount ?? null,
+    icon: icon?.data?.[0]?.imageUrl || null,
+    top: top ? { name: top.name, visits: top.visits } : null,
+  };
+}
+if (site.robloxStudio?.universeIds?.length) {
+  try { out.studio = await studio(site.robloxStudio); console.log("✓ studio"); }
+  catch (e) {
+    let prev = null; try { prev = JSON.parse(await readFile(OUT, "utf8")).studio; } catch {}
+    if (prev) out.studio = { ...prev, stale: true };
+    console.warn(`✗ studio: ${e.message}`);
+  }
+}
 await writeFile(OUT, JSON.stringify(out, null, 2) + "\n");
 console.log(`Wrote ${Object.keys(out.projects).length} project stats.`);
