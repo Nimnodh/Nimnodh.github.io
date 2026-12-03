@@ -29,6 +29,14 @@
   }
 
   $("#skills").innerHTML = (site.skills || []).map((s) => `<li>${esc(s)}</li>`).join("");
+  if (site.email) {
+    const er = $("#email-row");
+    er.innerHTML = `<a class="email-btn" href="mailto:${esc(site.email)}"><span>✉</span>${esc(site.email)}</a><button class="copy-btn mono" type="button">copy</button>`;
+    er.hidden = false;
+    er.querySelector(".copy-btn").addEventListener("click", (e) => {
+      navigator.clipboard?.writeText(site.email).then(() => { e.target.textContent = "copied ✓"; setTimeout(() => (e.target.textContent = "copy"), 1600); }).catch(() => {});
+    });
+  }
   $("#links").innerHTML = (site.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("");
 
   // ---------- Typed tagline ----------

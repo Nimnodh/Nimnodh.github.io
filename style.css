@@ -564,3 +564,11 @@ html, body { overflow-x: clip; }
 .exp .what { position: relative; }
 .exp-logo { float: right; width: 84px; height: 84px; border-radius: 14px; object-fit: cover; margin: 0 0 10px 16px; border: 1px solid var(--line); box-shadow: 0 10px 30px -12px rgba(0,0,0,.8); }
 @media (max-width: 700px) { .exp-logo { width: 64px; height: 64px; border-radius: 12px; } }
+
+/* Contact email */
+.email-row { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+.email-btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; font-weight: 600; font-size: 16px; background: linear-gradient(135deg, var(--violet), #6d28d9); box-shadow: 0 10px 30px -10px var(--violet); transition: transform .2s, box-shadow .2s; overflow-wrap: anywhere; }
+.email-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -10px var(--violet); }
+.copy-btn { padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); color: var(--muted); font-size: 12px; cursor: pointer; }
+.copy-btn:hover { color: var(--text); background: var(--glass-hi); }
+@media (max-width: 420px) { .email-btn { font-size: 14px; padding: 12px 18px; } }
