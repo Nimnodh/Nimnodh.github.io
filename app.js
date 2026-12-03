@@ -11,6 +11,8 @@
   const load = (u) => fetch(u, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   const [site, statsFile] = await Promise.all([load("data/site.json"), load("data/stats.json")]);
   const stats = statsFile.projects || {};
+  // A project can carry "fallback" numbers that show until the first live fetch.
+  (site.projects || []).forEach((p) => { if (p.fallback) stats[p.id] = { ...p.fallback, ...(stats[p.id] || {}) }; });
   const projects = site.projects || [];
 
   // ---------- Basics ----------
@@ -47,9 +49,10 @@
   const totals = [
     { v: sum(groups.youtube, "subscribers"), l: "YouTube subscribers", a: "var(--yt)" },
     { v: sum(groups.youtube, "views"), l: "Video views", a: "var(--pink)" },
+    { v: sum(groups.youtube, "videos"), l: "Videos published", a: "var(--violet)" },
     { v: sum(groups.roblox, "visits"), l: "Game visits", a: "var(--rbx)" },
-    { v: projects.length - groups.events.length, l: "Projects shipped", a: "var(--matrix)" },
-  ];
+    { v: projects.length - groups.events.length, l: "Projects", a: "var(--matrix)" },
+  ].filter((t) => t.v > 0).slice(0, 4);
   $("#totals").innerHTML = totals.map((t) => `<div class="total glass reveal" style="--accent:${t.a}"><div class="val" data-count="${t.v}">0</div><div class="lbl">${t.l}</div></div>`).join("");
   if (statsFile.fetchedAt) $("#updated").textContent = `// live stats last refreshed ${new Date(statsFile.fetchedAt).toLocaleString()}`;
 
@@ -68,22 +71,25 @@
   // ---------- YouTube ----------
   $("#yt-list").innerHTML = groups.youtube.map((p) => {
     const s = stats[p.id] || {};
-    const img = p.image || s.banner || s.image || "assets/yt-placeholder.svg";
+    const top = (s.latest || [])[0];
+    const img = p.image || (top && top.thumb) || s.banner || "assets/yt-placeholder.svg";
+    const playUrl = top ? `https://www.youtube.com/watch?v=${top.id}` : p.url;
     const avatar = s.image || p.avatar || "assets/avatar.svg";
     const sub = p.url ? p.url + (p.url.includes("?") ? "&" : "?") + "sub_confirmation=1" : "#";
     return `<article class="yt-card reveal">
-      <a class="player" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="Open ${esc(p.title)} on YouTube">
+      <a class="player" href="${esc(playUrl)}" target="_blank" rel="noopener" aria-label="Watch ${esc(top ? top.title : p.title)} on YouTube">
         <img src="${esc(img)}" alt="" loading="lazy" />
         <span class="play"></span>
-        <span class="bar"><span>▶ ❚❚</span><span class="track"></span><span>LIVE</span></span>
+        <span class="bar"><span>▶ ❚❚</span><span class="track"></span><span>${top ? "NEW" : "LIVE"}</span></span>
       </a>
       <div class="studio">
         <div class="who"><img src="${esc(avatar)}" alt="" loading="lazy" /><div><h3>${esc(s.name || p.title)}</h3><div class="h">${esc(p.handle || "")}</div></div></div>
         <p>${esc(p.description)}</p>
-        <div class="subcount"><div class="l">Subscribers ${staleNote(s)}</div><div class="v" data-count="${s.subscribers ?? ""}">${s.subscribers == null ? "Hidden" : "0"}</div></div>
-        <div class="yt-mini"><div><b data-count="${s.views ?? ""}">${fmt(s.views)}</b><span>Total views</span></div><div><b data-count="${s.videos ?? ""}">${fmt(s.videos)}</b><span>Videos</span></div></div>
+        ${s.subscribers != null ? `<div class="subcount"><div class="l">Subscribers ${staleNote(s)}</div><div class="v" data-count="${s.subscribers}">0</div></div>` : ""}
+        <div class="yt-mini">${s.views ? `<div><b data-count="${s.views}">${fmt(s.views)}</b><span>Total views</span></div>` : ""}${s.videos ? `<div><b data-count="${s.videos}">${fmt(s.videos)}</b><span>Videos</span></div>` : ""}</div>
         <a class="btn-sub" href="${esc(sub)}" target="_blank" rel="noopener">Subscribe</a>
       </div>
+      ${(s.latest || []).length ? `<div class="yt-latest"><div class="yt-latest-h mono">Latest uploads</div><div class="yt-row">${s.latest.map((v) => `<a class="yt-vid" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><img src="${esc(v.thumb)}" alt="" loading="lazy" /><span>${esc(v.title)}</span></a>`).join("")}</div></div>` : ""}
     </article>`;
   }).join("");
 

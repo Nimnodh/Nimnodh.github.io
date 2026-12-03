@@ -25,7 +25,18 @@ async function youtube(p) {
   const ch = data.items?.[0];
   if (!ch) throw new Error("channel not found");
   const s = ch.statistics;
+  // Latest 3 uploads (the uploads playlist id is the channel id with UC -> UU)
+  let latest = [];
+  try {
+    const pl = await getJson(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=3&playlistId=UU${ch.id.slice(2)}&key=${YT_KEY}`);
+    latest = (pl.items || []).map((it) => ({
+      id: it.snippet.resourceId.videoId,
+      title: it.snippet.title,
+      thumb: it.snippet.thumbnails?.high?.url || it.snippet.thumbnails?.medium?.url,
+    }));
+  } catch {}
   return {
+    latest,
     name: ch.snippet.title,
     image: ch.snippet.thumbnails?.high?.url || ch.snippet.thumbnails?.default?.url,
     banner: ch.brandingSettings?.image?.bannerExternalUrl ? ch.brandingSettings.image.bannerExternalUrl + "=w1280" : null,

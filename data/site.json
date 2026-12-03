@@ -1,101 +1,76 @@
 {
-  "name": "Nimnodh",
-  "tagline": "Game developer · YouTuber · Programmer · Builder of things",
-  "bio": "Hi! I build Roblox games, make YouTube videos and write code. This site tracks everything I've made, with live numbers that update on their own. (Replace this with your own bio.)",
-  "location": "Somewhere on Earth",
+  "name": "Nimnodh De Alwis",
+  "tagline": "Robotics & Mechatronics student · YouTuber · Web developer · Game creator",
+  "bio": "I'm Nimnodh, a Robotics and Mechatronics Engineering student at RMIT Vietnam, originally from Colombo, Sri Lanka. I run What The Zonch, a YouTube channel of 3D-animated \"what if\" videos that ask dumb questions smartly. I also build websites and games, and I love turning curious ideas into things people can watch, play and use.",
+  "location": "Vietnam · from Colombo, Sri Lanka",
   "avatar": "assets/avatar.svg",
   "skills": [
-    "Luau / Roblox Studio",
-    "Game design",
+    "3D animation & storytelling",
     "Video editing",
+    "HTML & CSS",
     "JavaScript",
-    "Python",
-    "Thumbnail design"
+    "Roblox Studio",
+    "Robotics & mechatronics",
+    "Google Cloud basics"
   ],
   "links": [
     {
       "label": "YouTube",
-      "url": "https://youtube.com/@yourhandle"
-    },
-    {
-      "label": "Roblox",
-      "url": "https://www.roblox.com/users/0/profile"
+      "url": "https://www.youtube.com/@WhatTheZonch"
     },
     {
       "label": "GitHub",
       "url": "https://github.com/Nimnodh"
-    },
-    {
-      "label": "Email",
-      "url": "mailto:you@example.com"
     }
   ],
   "projects": [
     {
-      "id": "main-channel",
+      "id": "what-the-zonch",
       "type": "youtube",
-      "title": "My YouTube Channel",
-      "handle": "@yourhandle",
-      "description": "Gaming videos, devlogs and tutorials.",
-      "channelId": "UC_PLACEHOLDER",
-      "url": "https://youtube.com/@yourhandle"
-    },
-    {
-      "id": "game-one",
-      "type": "roblox",
-      "title": "My First Roblox Game",
-      "description": "A fast-paced obby with 50+ stages, daily rewards and leaderboards.",
-      "placeId": 0
-    },
-    {
-      "id": "game-two",
-      "type": "roblox",
-      "title": "My Simulator",
-      "description": "A clicker simulator with pets, rebirths and trading.",
-      "placeId": 0
+      "title": "What The Zonch",
+      "handle": "@WhatTheZonch",
+      "description": "Asking dumb questions. Smartly. 3D-animated \"what if\" videos, like what if everyone moved to Australia, or what if you never slept again.",
+      "url": "https://www.youtube.com/@WhatTheZonch",
+      "fallback": {
+        "subscribers": 42,
+        "videos": 16,
+        "image": "https://yt3.googleusercontent.com/0S2dNuQAS86n7FFUmw6BBZyRV9BZ-z8prZ_LwQVKXEbPOQ42-gWzgT_NKV_1LZk0dyuW05zQ=s240-c-k-c0x00ffffff-no-rj",
+        "banner": "https://yt3.googleusercontent.com/FJGuOjzlthX40fIidgw-7AYQAvE5F_fFKOr1qLyZvdGSlNxgRQ_lbQ1PjzEc4FrzfQkFX3Eo-g=w1280-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj",
+        "latest": [
+          {
+            "id": "WvE89GLYEEA",
+            "title": "What If You Never Slept Again? (Day by Day)",
+            "thumb": "https://i.ytimg.com/vi/WvE89GLYEEA/hqdefault.jpg"
+          },
+          {
+            "id": "Kw6C_w9upcM",
+            "title": "What If EVERYONE Called in Sick for GTA 6?",
+            "thumb": "https://i.ytimg.com/vi/Kw6C_w9upcM/hqdefault.jpg"
+          },
+          {
+            "id": "fwonpadwIFI",
+            "title": "What If All 8 Billion People Moved to Australia?",
+            "thumb": "https://i.ytimg.com/vi/fwonpadwIFI/hqdefault.jpg"
+          }
+        ]
+      },
+      "channelId": "UCqx9A08CutawbNJcD9ebJsw"
     },
     {
       "id": "this-website",
       "type": "code",
       "title": "Personal portfolio",
-      "description": "This site. All content lives in one JSON file and stats refresh every few hours via GitHub Actions.",
+      "description": "This site. Hand-built with HTML, CSS and JavaScript, with themed sections per project type. Live YouTube and Roblox stats are fetched by GitHub Actions every 6 hours, so no API keys are exposed.",
       "tags": [
         "HTML",
         "CSS",
         "JavaScript",
-        "GitHub Actions"
+        "GitHub Actions",
+        "GitHub Pages"
       ],
-      "url": "https://github.com/Nimnodh/Nimnodh.github.io",
-      "linkLabel": "github"
-    },
-    {
-      "id": "discord-bot",
-      "type": "code",
-      "title": "Example code project",
-      "description": "Placeholder for a script, bot or tool you've written.",
-      "tags": [
-        "Python"
-      ],
-      "url": "https://github.com/Nimnodh"
-    },
-    {
-      "id": "event-hackathon",
-      "type": "event",
-      "title": "Example Hackathon 2026",
-      "date": "2026-06-14",
-      "location": "Online",
-      "role": "Participant",
-      "description": "Built a multiplayer mini-game in 48 hours with a team of three. (Placeholder event.)",
-      "url": ""
-    },
-    {
-      "id": "event-meetup",
-      "type": "event",
-      "title": "Upcoming Creator Meetup",
-      "date": "2027-02-20",
-      "location": "Your city",
-      "role": "Attending",
-      "description": "Meeting other YouTubers and Roblox devs. (Placeholder event.)"
+      "url": "https://nimnodh.github.io",
+      "repo": "https://github.com/Nimnodh/Nimnodh.github.io",
+      "linkLabel": "live site"
     }
   ]
 }

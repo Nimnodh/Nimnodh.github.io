@@ -1,9 +1,4 @@
 {
   "fetchedAt": null,
-  "note": "Sample numbers for preview only. GitHub Actions overwrites this file with real stats.",
-  "projects": {
-    "main-channel": { "subscribers": 12400, "views": 1830000, "videos": 87 },
-    "game-one": { "visits": 2450000, "playing": 312, "favorites": 18700, "likePct": 91 },
-    "game-two": { "visits": 640000, "playing": 58, "favorites": 5200, "likePct": 87 }
-  }
+  "projects": {}
 }

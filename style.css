@@ -208,7 +208,8 @@ h3 { font-family: var(--display); font-size: 20px; margin-bottom: 16px; }
 .yt-list { display: grid; gap: 28px; }
 .yt-card { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0; border-radius: 22px; overflow: hidden; background: #141014; border: 1px solid rgba(255,255,255,.07); }
 .player { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
-.player img { width: 100%; height: 100%; object-fit: cover; opacity: .8; transition: transform .6s, opacity .3s; }
+.player img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .85; transition: transform .6s, opacity .3s; }
+.yt-card .player { aspect-ratio: auto; min-height: 340px; }
 .yt-card:hover .player img { transform: scale(1.04); opacity: .95; }
 .player .play {
   position: absolute; inset: 0; margin: auto; width: 84px; height: 58px; border-radius: 16px; background: var(--yt);
@@ -236,6 +237,12 @@ h3 { font-family: var(--display); font-size: 20px; margin-bottom: 16px; }
 .yt-mini div { padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.04); }
 .yt-mini b { display: block; font-family: var(--display); font-size: 22px; }
 .yt-mini span { font-size: 12px; color: var(--muted); }
+.yt-latest { grid-column: 1 / -1; padding: 22px 28px 28px; border-top: 1px solid rgba(255,255,255,.07); }
+.yt-latest-h { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: #ff8a8a; margin-bottom: 14px; }
+.yt-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.yt-vid { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; }
+.yt-vid img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 12px; transition: transform .3s; }
+.yt-vid:hover img { transform: scale(1.03); }
 .btn-sub { align-self: flex-start; background: var(--yt); color: #fff; font-weight: 700; padding: 12px 22px; border-radius: 999px; transition: .2s; }
 .btn-sub:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -8px var(--yt); }
 
@@ -347,6 +354,7 @@ h3 { font-family: var(--display); font-size: 20px; margin-bottom: 16px; }
   .zone-nav { grid-template-columns: 1fr; }
   .zone-tile { min-height: 140px; }
   .yt-card { grid-template-columns: 1fr; }
+  .yt-card .player { aspect-ratio: 16 / 9; min-height: 0; }
 }
 
 /* ============ Contact / footer ============ */
