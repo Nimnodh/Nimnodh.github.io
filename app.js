@@ -47,14 +47,16 @@
   // ---------- Totals ----------
   const sum = (arr, key) => arr.reduce((t, p) => t + (stats[p.id]?.[key] || 0), 0);
   const totals = [
-    { v: sum(groups.youtube, "views") + groups.youtube.reduce((t, p) => t + (p.platforms || []).reduce((u, x) => u + (x.views || 0), 0), 0), l: "Total views, all platforms", a: "var(--pink)" },
-    { v: sum(groups.youtube, "longCount"), l: "Videos uploaded", a: "var(--violet)" },
-    { v: sum(groups.youtube, "shortCount") + groups.youtube.reduce((t, p) => t + (p.platforms || []).reduce((u, x) => u + (x.posts || 0), 0), 0), l: "Shorts & Reels uploaded", a: "var(--cyan)" },
-    { v: sum(groups.youtube, "subscribers"), l: "YouTube subscribers", a: "var(--yt)" },
+    { v: sum(groups.youtube, "views") + groups.youtube.reduce((t, p) => t + (p.platforms || []).reduce((u, x) => u + (x.views || 0), 0), 0), l: `views across ${groups.youtube.reduce((t, p) => t + 1 + (p.platforms || []).length, 0)} platforms`, a: "var(--pink)" },
+    { v: sum(groups.youtube, "longCount"), l: "videos", a: "var(--violet)" },
+    { v: sum(groups.youtube, "shortCount") + groups.youtube.reduce((t, p) => t + (p.platforms || []).reduce((u, x) => u + (x.posts || 0), 0), 0), l: "Shorts & Reels", a: "var(--cyan)" },
+    { v: sum(groups.youtube, "subscribers"), l: "subscribers", a: "var(--yt)" },
     { v: sum(groups.roblox, "visits"), l: "Game visits", a: "var(--rbx)" },
     { v: projects.length - groups.events.length, l: "Projects", a: "var(--matrix)" },
   ].filter((t) => t.v > 0).slice(0, 4);
-  $("#totals").innerHTML = totals.map((t) => `<div class="total glass reveal" style="--accent:${t.a}"><div class="val" data-count="${t.v}">0</div><div class="lbl">${t.l}</div></div>`).join("");
+  $("#totals").innerHTML = totals.map((t) => `<div class="hs" style="--accent:${t.a}"><b data-count="${t.v}">0</b><span>${t.l}</span></div>`).join("");
+  // hero is visible on load, so count these up right away
+  setTimeout(() => document.querySelectorAll("#totals [data-count]").forEach((el) => countUp(el)), 400);
   const dfmt = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   const stamp = statsFile.fetchedAt || site.statsUpdated;
   if (stamp) $("#updated").textContent = `// stats last updated ${dfmt(stamp)}`;
