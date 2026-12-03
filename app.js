@@ -71,12 +71,12 @@
 
   // ---------- Zone picker ----------
   const tiles = [
-    { id: "youtube", cls: "yt", k: "▶", t: "Creator Studio", s: "YouTube channels" },
-    { id: "roblox", cls: "rbx", k: "◆", t: "Game Lobby", s: "Roblox games" },
-    { id: "code", cls: "code", k: ">_", t: "./projects_lab", s: "Personal & code projects" },
-    { id: "events", cls: "ev", k: "★", t: "Awards & Events", s: "awards & events" },
+    { id: "youtube", cls: "yt", k: "▶", t: "Creator Studio", s: ["YouTube channel", "YouTube channels"] },
+    { id: "roblox", cls: "rbx", k: "◆", t: "Game Lobby", s: ["Roblox game", "Roblox games"] },
+    { id: "code", cls: "code", k: ">_", t: "./projects_lab", s: ["personal & engineering project", "personal & engineering projects"] },
+    { id: "events", cls: "ev", k: "★", t: "Awards & Events", s: ["award & event", "awards & events"] },
   ].filter((z) => groups[z.id].length);
-  $("#zone-nav").innerHTML = tiles.map((z) => `<a class="zone-tile ${z.cls}" href="#${z.id}"><span class="k">${z.k}</span><span class="arrow">↗</span><span class="t">${z.t}</span><span class="s">${groups[z.id].length} ${z.s}</span></a>`).join("");
+  $("#zone-nav").innerHTML = tiles.map((z) => `<a class="zone-tile ${z.cls}" href="#${z.id}"><span class="k">${z.k}</span><span class="arrow">↗</span><span class="t">${z.t}</span><span class="s">${groups[z.id].length} ${z.s[groups[z.id].length === 1 ? 0 : 1]}</span></a>`).join("");
   tiles.forEach((z) => ($("#" + z.id).hidden = false));
 
   // Best short-form clips across platforms: manual entries (p.topClips) plus live YouTube Shorts.
@@ -115,8 +115,8 @@
       </div>
       ${p.pipeline ? `<div class="yt-extra"><div class="yt-latest-h mono">How it's made</div><ol class="pipeline">${p.pipeline.map((st, i) => `<li><span class="n mono">${String(i + 1).padStart(2, "0")}</span><b>${esc(st.step)}</b><span>${esc(st.detail || "")}</span></li>`).join("")}</ol></div>` : ""}
       ${p.platforms ? `<div class="yt-extra"><div class="yt-latest-h mono">Everywhere it's posted</div><div class="platforms">
-        <a class="plat yt" href="${esc(p.url)}" target="_blank" rel="noopener"><span class="pn">YouTube</span><b>${fmt(s.views)}</b><span>views · ${fmt(s.subscribers)} subs</span></a>
-        ${p.platforms.map((x) => { const main = x.views ? ["views", x.views] : x.likes ? ["likes", x.likes] : x.followers ? ["followers", x.followers] : null; const extra = [x.views && x.likes && `${fmt(x.likes)} likes`, x.followers && main?.[0] !== "followers" && `${fmt(x.followers)} followers`, x.posts && `${fmt(x.posts)} posts`].filter(Boolean).join(" · "); return `<a class="plat ${esc((x.name || "").toLowerCase())}" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="pn">${esc(x.name)}</span><b>${main ? fmt(main[1]) : "→"}</b><span>${main ? main[0] : "Follow"}${extra ? " · " + extra : ""}</span>${x.asOf ? `<span class="asof mono">updated ${dfmt(x.asOf)}</span>` : ""}</a>`; }).join("")}
+        <a class="plat yt" href="${esc(p.url)}" target="_blank" rel="noopener"><span class="pn">YouTube</span><b>${fmt(s.views)}</b><span class="info">views · ${fmt(s.subscribers)} subscribers</span></a>
+        ${p.platforms.map((x) => { const main = x.views ? ["views", x.views] : x.likes ? ["likes", x.likes] : x.followers ? ["followers", x.followers] : null; const extra = [x.views && x.likes && `${fmt(x.likes)} likes`, x.followers && main?.[0] !== "followers" && `${fmt(x.followers)} followers`, x.posts && `${fmt(x.posts)} posts`].filter(Boolean).join(" · "); return `<a class="plat ${esc((x.name || "").toLowerCase())}" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="pn">${esc(x.name)}</span><b>${main ? fmt(main[1]) : "→"}</b><span class="info">${main ? main[0] : "Follow"}${extra ? " · " + extra : ""}</span>${x.asOf ? `<span class="asof mono">updated ${dfmt(x.asOf)}</span>` : ""}</a>`; }).join("")}
       </div></div>` : ""}
       ${[["Most viewed videos", s.topVideos, "watch?v="], ["Most viewed Shorts & Reels · all platforms", topClips(p, s), "shorts/"]].filter(([, l]) => (l || []).length).map(([h, list, path]) => `<div class="yt-extra"><div class="yt-latest-h mono">${h}</div><div class="yt-row">${list.map((v, i) => `<a class="yt-vid" href="${esc(v.url || `https://www.youtube.com/${path}${v.id}`)}" target="_blank" rel="noopener"><span class="thumb"><img src="https://i.ytimg.com/vi/${esc(v.thumbId || v.id)}/hqdefault.jpg" alt="" loading="lazy" /><span class="rank">#${i + 1}</span>${v.platform ? `<span class="pf ${esc(v.platform.toLowerCase())}">${esc(v.platform)}</span>` : ""}<span class="vc">${fmt(v.views)} views</span></span><span>${esc(v.title)}</span></a>`).join("")}</div></div>`).join("")}
     </article>`;
@@ -179,11 +179,11 @@ ${tags ? `\n<span class="p">$</span> ls stack/\n${tags}\n` : ""}${links ? `\n<sp
     </figure>`;
   };
   $("#ev-list").innerHTML = groups.events.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).map((p) => {
-    const [y, m, d] = String(p.date || "").split("-");
+    const [y, m] = String(p.date || "").split("-");
     const up = (p.date || "") >= today;
     const wm = p.logo ? `<img class="ev-wm logo" src="${esc(p.logo)}" alt="" aria-hidden="true" />` : p.mark ? `<span class="ev-wm mark" aria-hidden="true">${esc(p.mark)}</span>` : "";
     return `<li class="ev reveal ${up ? "upcoming" : ""}"><article class="pass">${wm}
-      <div class="date"><span class="d">${esc(d ? +d : "")}</span><span class="m">${esc(months[+m - 1] || "")}</span><span class="y">${esc(y || "")}</span></div>
+      <div class="date"><span class="m">${esc(months[+m - 1] || "")}</span><span class="y">${esc(y || "")}</span></div>
       <div class="info">
         <span class="role ${up ? "up" : ""}">${up ? "Upcoming · " : ""}${esc(p.role || "Attended")}</span>
         <h3>${esc(p.title)}</h3>

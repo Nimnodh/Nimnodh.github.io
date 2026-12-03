@@ -379,9 +379,8 @@ h3 { font-family: var(--display); font-size: 20px; margin-bottom: 16px; }
 .ev-wm.mark { top: 2px; right: 18px; font: 700 clamp(56px, 9vw, 112px)/1 var(--display); letter-spacing: -.02em; color: transparent; -webkit-text-stroke: 1.5px rgba(251,191,36,.22); }
 .pass .date { display: grid; place-content: center; text-align: center; padding: 20px; background: linear-gradient(160deg, #fbbf24, #f97316); color: #1a1206; position: relative; }
 .pass .date::after { content: ""; position: absolute; right: -1px; top: 10px; bottom: 10px; border-right: 3px dotted #120c06; }
-.pass .date .d { font-family: var(--display); font-size: 42px; font-weight: 700; line-height: 1; }
-.pass .date .m { font: 700 13px var(--mono); letter-spacing: .2em; }
-.pass .date .y { font: 12px var(--mono); opacity: .75; }
+.pass .date .m { font: 700 34px/1 var(--display); letter-spacing: .02em; }
+.pass .date .y { font: 600 14px var(--mono); letter-spacing: .2em; opacity: .8; margin-top: 4px; }
 .pass .info { padding: 22px 26px; display: flex; flex-direction: column; gap: 8px; }
 .pass h3 { margin: 0; font-size: 21px; }
 .pass .where { font: 13px var(--mono); color: #fcd34d; display: flex; flex-wrap: wrap; gap: 8px 16px; }
@@ -491,4 +490,50 @@ h3 { font-family: var(--display); font-size: 20px; margin-bottom: 16px; }
 @media (max-width: 720px) {
   .ev-wm.logo { width: 46%; top: auto; bottom: auto; top: 70px; right: 12px; }
   .ev-wm.mark { top: 64px; font-size: 54px; right: 12px; }
+}
+
+/* ============ Polish pass: consistent layout on every screen ============ */
+html, body { overflow-x: clip; }
+.hero { grid-template-columns: 1.35fr 1fr; }
+.hero h1 { font-size: clamp(40px, 5.6vw, 80px); text-wrap: balance; }
+.plat .info { font-size: 13px; color: var(--muted); line-height: 1.45; }
+.platforms { grid-template-columns: repeat(4, 1fr); }
+.pipeline { grid-template-columns: repeat(6, 1fr); }
+.yt-row { grid-template-columns: repeat(3, 1fr); }
+.btn-follow, .btn-sub { padding: 10px 16px; font-size: 14px; }
+.zone-nav { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.certs li { transition: border-color .2s, transform .2s; }
+.certs li:hover { border-color: rgba(139,92,246,.5); transform: translateY(-2px); }
+.cert-h { margin-top: 56px; }
+
+@media (max-width: 1100px) {
+  .pipeline { grid-template-columns: repeat(3, 1fr); }
+  .pipeline li:nth-child(3n)::after { display: none; }
+}
+@media (max-width: 900px) {
+  .zone-nav { grid-template-columns: repeat(3, 1fr); }
+  .zone-tile { min-height: 150px; padding: 22px; }
+  .zone-tile .k { left: 22px; }
+  .hero { grid-template-columns: 1fr; padding-top: 110px; gap: 10px; }
+  .hero h1 { font-size: clamp(38px, 9vw, 72px); }
+}
+@media (max-width: 900px) {
+  .platforms { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .zone-nav { grid-template-columns: 1fr; }
+  .zone-tile { min-height: 120px; }
+  .yt-row { grid-template-columns: 1fr; }
+  .pipeline { grid-template-columns: 1fr; }
+  .pipeline li::after { display: none; }
+  .hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; max-width: 360px; margin-inline: auto; text-align: left; }
+  .hs b { font-size: 26px; }
+  .typed { min-height: 3.2em; }
+  .zone { margin: 50px 0; padding: 48px 16px; border-radius: 24px; }
+}
+@media (max-width: 700px) {
+  .pass .date .m { font-size: 22px; }
+  .pass .date .y { margin-top: 0; }
+  .ev-wm.mark { top: 8px; right: 14px; font-size: 30px; -webkit-text-stroke: 1.2px rgba(26,18,6,.45); z-index: 1; }
+  .ev-wm.logo { top: 10px; right: 14px; width: 130px; opacity: .35; filter: grayscale(1) brightness(0); z-index: 1; }
 }
