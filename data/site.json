@@ -3,7 +3,7 @@
   "tagline": "Robotics and Mechatronics Engineering student · Building robots and apps with AI · Creator of What The Zonch · Open to internships",
   "bio": "I'm Nimnodh, a first-year Robotics and Mechatronics Engineering student at RMIT Vietnam, from Sri Lanka. I like building things, mostly robots and AI-powered apps. I built a line follower robot during my internship at Zone24x7, won a Bronze Award at the International Creativity and Innovation Award for GROWSMART, and my team won the Commander's Cup at NASA Advanced Space Academy. I also run What The Zonch, a fully AI-automated video channel. I'm open to internships and remote roles in robotics, AI and software.",
   "location": "Ho Chi Minh City, Vietnam · from Colombo, Sri Lanka",
-  "avatar": "https://yt3.googleusercontent.com/0S2dNuQAS86n7FFUmw6BBZyRV9BZ-z8prZ_LwQVKXEbPOQ42-gWzgT_NKV_1LZk0dyuW05zQ=s400-c-k-c0x00ffffff-no-rj",
+  "avatar": "assets/profile.jpg",
   "skills": [
     "Robotics & embedded systems",
     "ESP32 · MicroPython",
