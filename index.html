@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio</title>
+  <meta name="description" content="Personal portfolio: about me, YouTube channels, Roblox games and other projects." />
+  <meta name="theme-color" content="#07070d" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&family=Russo+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated background layers -->
+  <div class="bg" aria-hidden="true">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    <div class="grid"></div>
+    <canvas id="stars"></canvas>
+  </div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="#top"><span class="brand-dot"></span><span data-bind="name">Portfolio</span></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#numbers">Numbers</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text reveal">
+        <p class="eyebrow mono"><span class="pulse"></span> currently building</p>
+        <h1><span class="hi">Hey, I'm</span><br /><span class="gradient-text" data-bind="name">Your Name</span></h1>
+        <p class="typed mono"><span id="typed"></span><span class="caret">▍</span></p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#projects">See my work</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="hero-art reveal">
+        <div class="orbit">
+          <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+          <img id="avatar" class="avatar" alt="Avatar" src="assets/avatar.svg" />
+          <span class="chip c1">▶ YouTube</span>
+          <span class="chip c2">◆ Roblox</span>
+          <span class="chip c3">{ } Code</span>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#about" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <h2 class="section-title reveal"><span class="num mono">01</span> About me</h2>
+      <div class="about-grid">
+        <div class="card glass about-card reveal tilt">
+          <p class="bio" data-bind="bio"></p>
+          <p class="meta mono"><span>📍</span> <span data-bind="location"></span></p>
+        </div>
+        <div class="card glass reveal tilt">
+          <h3>What I work with</h3>
+          <ul class="skills" id="skills"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUMBERS -->
+    <section id="numbers" class="section">
+      <h2 class="section-title reveal"><span class="num mono">02</span> By the numbers</h2>
+      <div class="totals" id="totals"></div>
+      <p class="updated mono reveal" id="updated"></p>
+    </section>
+
+    <!-- PROJECTS: each project type gets its own themed zone -->
+    <section id="projects" class="section">
+      <h2 class="section-title reveal"><span class="num mono">03</span> Projects</h2>
+      <p class="lead reveal">Three worlds, one person. Jump to a zone:</p>
+      <div class="zone-nav reveal" id="zone-nav"></div>
+    </section>
+
+    <!-- YouTube zone: creator studio -->
+    <section id="youtube" class="zone zone-yt" hidden>
+      <div class="zone-head reveal">
+        <span class="zone-tag mono">● REC</span>
+        <h2>Creator Studio</h2>
+        <p>Channels I run. Numbers update automatically from YouTube.</p>
+      </div>
+      <div class="yt-list" id="yt-list"></div>
+    </section>
+
+    <!-- Roblox zone: arcade -->
+    <section id="roblox" class="zone zone-rbx" hidden>
+      <div class="zone-head reveal">
+        <span class="zone-tag arcade">PLAYER 1 READY</span>
+        <h2 class="arcade-title">Game Lobby</h2>
+        <p>Roblox experiences I've built. Live visits, players and favorites.</p>
+      </div>
+      <div class="rbx-list" id="rbx-list"></div>
+    </section>
+
+    <!-- Code zone: terminal / matrix -->
+    <section id="code" class="zone zone-code" hidden>
+      <canvas id="matrix" aria-hidden="true"></canvas>
+      <div class="zone-head reveal">
+        <span class="zone-tag mono">root@portfolio:~$</span>
+        <h2 class="mono glitch" data-text="./projects_lab">./projects_lab</h2>
+        <p class="mono">Personal projects, software, tools and experiments.</p>
+      </div>
+      <div class="code-list" id="code-list"></div>
+    </section>
+
+    <!-- Events zone: backstage passes on a timeline -->
+    <section id="events" class="zone zone-ev" hidden>
+      <div class="zone-head reveal">
+        <span class="zone-tag mono">ALL ACCESS</span>
+        <h2>Events &amp; Moments</h2>
+        <p>Hackathons, meetups, competitions and events I've taken part in.</p>
+      </div>
+      <ol class="timeline" id="ev-list"></ol>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact">
+      <h2 class="section-title reveal"><span class="num mono">04</span> Say hi</h2>
+      <div class="card glass contact-card reveal">
+        <p>Want to collab, sponsor a video, or just talk games? Find me here:</p>
+        <div class="links" id="links"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    <span>© <span id="year"></span> <span data-bind="name"></span></span>
+    <span>Stats refresh automatically</span>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

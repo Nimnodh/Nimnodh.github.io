@@ -1,0 +1,101 @@
+{
+  "name": "Nimnodh",
+  "tagline": "Game developer · YouTuber · Programmer · Builder of things",
+  "bio": "Hi! I build Roblox games, make YouTube videos and write code. This site tracks everything I've made, with live numbers that update on their own. (Replace this with your own bio.)",
+  "location": "Somewhere on Earth",
+  "avatar": "assets/avatar.svg",
+  "skills": [
+    "Luau / Roblox Studio",
+    "Game design",
+    "Video editing",
+    "JavaScript",
+    "Python",
+    "Thumbnail design"
+  ],
+  "links": [
+    {
+      "label": "YouTube",
+      "url": "https://youtube.com/@yourhandle"
+    },
+    {
+      "label": "Roblox",
+      "url": "https://www.roblox.com/users/0/profile"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Nimnodh"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:you@example.com"
+    }
+  ],
+  "projects": [
+    {
+      "id": "main-channel",
+      "type": "youtube",
+      "title": "My YouTube Channel",
+      "handle": "@yourhandle",
+      "description": "Gaming videos, devlogs and tutorials.",
+      "channelId": "UC_PLACEHOLDER",
+      "url": "https://youtube.com/@yourhandle"
+    },
+    {
+      "id": "game-one",
+      "type": "roblox",
+      "title": "My First Roblox Game",
+      "description": "A fast-paced obby with 50+ stages, daily rewards and leaderboards.",
+      "placeId": 0
+    },
+    {
+      "id": "game-two",
+      "type": "roblox",
+      "title": "My Simulator",
+      "description": "A clicker simulator with pets, rebirths and trading.",
+      "placeId": 0
+    },
+    {
+      "id": "this-website",
+      "type": "code",
+      "title": "Personal portfolio",
+      "description": "This site. All content lives in one JSON file and stats refresh every few hours via GitHub Actions.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "GitHub Actions"
+      ],
+      "url": "https://github.com/Nimnodh/Nimnodh.github.io",
+      "linkLabel": "github"
+    },
+    {
+      "id": "discord-bot",
+      "type": "code",
+      "title": "Example code project",
+      "description": "Placeholder for a script, bot or tool you've written.",
+      "tags": [
+        "Python"
+      ],
+      "url": "https://github.com/Nimnodh"
+    },
+    {
+      "id": "event-hackathon",
+      "type": "event",
+      "title": "Example Hackathon 2026",
+      "date": "2026-06-14",
+      "location": "Online",
+      "role": "Participant",
+      "description": "Built a multiplayer mini-game in 48 hours with a team of three. (Placeholder event.)",
+      "url": ""
+    },
+    {
+      "id": "event-meetup",
+      "type": "event",
+      "title": "Upcoming Creator Meetup",
+      "date": "2027-02-20",
+      "location": "Your city",
+      "role": "Attending",
+      "description": "Meeting other YouTubers and Roblox devs. (Placeholder event.)"
+    }
+  ]
+}

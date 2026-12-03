@@ -1,0 +1,210 @@
+// Renders the whole site from data/site.json (your content) and
+// data/stats.json (live numbers, refreshed by GitHub Actions).
+(async function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
+  const full = new Intl.NumberFormat("en");
+  const fmt = (n) => (n == null || isNaN(n) ? "—" : n < 10000 ? full.format(Math.round(n)) : compact.format(n));
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const load = (u) => fetch(u, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  const [site, statsFile] = await Promise.all([load("data/site.json"), load("data/stats.json")]);
+  const stats = statsFile.projects || {};
+  const projects = site.projects || [];
+
+  // ---------- Basics ----------
+  document.title = site.name ? `${site.name} · Portfolio` : "Portfolio";
+  document.querySelectorAll("[data-bind]").forEach((el) => { const v = site[el.dataset.bind]; if (v) el.textContent = v; });
+  if (site.avatar) $("#avatar").src = site.avatar;
+  $("#year").textContent = new Date().getFullYear();
+  $("#skills").innerHTML = (site.skills || []).map((s) => `<li>${esc(s)}</li>`).join("");
+  $("#links").innerHTML = (site.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("");
+
+  // ---------- Typed tagline ----------
+  const phrases = (site.tagline || "").split("·").map((s) => s.trim()).filter(Boolean);
+  const typedEl = $("#typed");
+  if (reduced || phrases.length < 2) typedEl.textContent = site.tagline || "";
+  else {
+    let i = 0, j = 0, del = false;
+    (function tick() {
+      const w = phrases[i];
+      typedEl.textContent = "> " + w.slice(0, j);
+      if (!del && j++ === w.length) { del = true; return setTimeout(tick, 1600); }
+      if (del && j-- === 0) { del = false; i = (i + 1) % phrases.length; }
+      setTimeout(tick, del ? 35 : 70);
+    })();
+  }
+
+  // ---------- Grouping ----------
+  // youtube -> Creator Studio, roblox -> Game Lobby, event -> Events, anything else -> Projects Lab
+  const zoneOf = (p) => ({ youtube: "youtube", roblox: "roblox", event: "events" }[p.type] || "code");
+  const groups = { youtube: [], roblox: [], code: [], events: [] };
+  projects.forEach((p) => groups[zoneOf(p)].push(p));
+
+  // ---------- Totals ----------
+  const sum = (arr, key) => arr.reduce((t, p) => t + (stats[p.id]?.[key] || 0), 0);
+  const totals = [
+    { v: sum(groups.youtube, "subscribers"), l: "YouTube subscribers", a: "var(--yt)" },
+    { v: sum(groups.youtube, "views"), l: "Video views", a: "var(--pink)" },
+    { v: sum(groups.roblox, "visits"), l: "Game visits", a: "var(--rbx)" },
+    { v: projects.length - groups.events.length, l: "Projects shipped", a: "var(--matrix)" },
+  ];
+  $("#totals").innerHTML = totals.map((t) => `<div class="total glass reveal" style="--accent:${t.a}"><div class="val" data-count="${t.v}">0</div><div class="lbl">${t.l}</div></div>`).join("");
+  if (statsFile.fetchedAt) $("#updated").textContent = `// live stats last refreshed ${new Date(statsFile.fetchedAt).toLocaleString()}`;
+
+  // ---------- Zone picker ----------
+  const tiles = [
+    { id: "youtube", cls: "yt", k: "▶", t: "Creator Studio", s: "YouTube channels" },
+    { id: "roblox", cls: "rbx", k: "◆", t: "Game Lobby", s: "Roblox games" },
+    { id: "code", cls: "code", k: ">_", t: "./projects_lab", s: "Personal & code projects" },
+    { id: "events", cls: "ev", k: "★", t: "Events", s: "Events & moments" },
+  ].filter((z) => groups[z.id].length);
+  $("#zone-nav").innerHTML = tiles.map((z) => `<a class="zone-tile ${z.cls}" href="#${z.id}"><span class="k">${z.k}</span><span class="arrow">↗</span><span class="t">${z.t}</span><span class="s">${groups[z.id].length} ${z.s}</span></a>`).join("");
+  tiles.forEach((z) => ($("#" + z.id).hidden = false));
+
+  const staleNote = (s) => (s?.stale ? `<span class="stale">(cached)</span>` : "");
+
+  // ---------- YouTube ----------
+  $("#yt-list").innerHTML = groups.youtube.map((p) => {
+    const s = stats[p.id] || {};
+    const img = p.image || s.banner || s.image || "assets/yt-placeholder.svg";
+    const avatar = s.image || p.avatar || "assets/avatar.svg";
+    const sub = p.url ? p.url + (p.url.includes("?") ? "&" : "?") + "sub_confirmation=1" : "#";
+    return `<article class="yt-card reveal">
+      <a class="player" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="Open ${esc(p.title)} on YouTube">
+        <img src="${esc(img)}" alt="" loading="lazy" />
+        <span class="play"></span>
+        <span class="bar"><span>▶ ❚❚</span><span class="track"></span><span>LIVE</span></span>
+      </a>
+      <div class="studio">
+        <div class="who"><img src="${esc(avatar)}" alt="" loading="lazy" /><div><h3>${esc(s.name || p.title)}</h3><div class="h">${esc(p.handle || "")}</div></div></div>
+        <p>${esc(p.description)}</p>
+        <div class="subcount"><div class="l">Subscribers ${staleNote(s)}</div><div class="v" data-count="${s.subscribers ?? ""}">${s.subscribers == null ? "Hidden" : "0"}</div></div>
+        <div class="yt-mini"><div><b data-count="${s.views ?? ""}">${fmt(s.views)}</b><span>Total views</span></div><div><b data-count="${s.videos ?? ""}">${fmt(s.videos)}</b><span>Videos</span></div></div>
+        <a class="btn-sub" href="${esc(sub)}" target="_blank" rel="noopener">Subscribe</a>
+      </div>
+    </article>`;
+  }).join("");
+
+  // ---------- Roblox ----------
+  $("#rbx-list").innerHTML = groups.roblox.map((p) => {
+    const s = stats[p.id] || {};
+    const thumb = p.image || s.image || "assets/rbx-placeholder.svg";
+    const icon = s.icon || p.icon || "assets/rbx-icon.svg";
+    const url = p.url || (p.placeId ? `https://www.roblox.com/games/${p.placeId}` : "#");
+    return `<article class="rbx-card reveal">
+      <div class="shot">
+        <img class="thumb" src="${esc(thumb)}" alt="${esc(p.title)} thumbnail" loading="lazy" />
+        <span class="online">${fmt(s.playing ?? 0)} ONLINE</span>
+        <img class="ico" src="${esc(icon)}" alt="" loading="lazy" />
+      </div>
+      <div class="inner">
+        <h3>${esc(s.name || p.title)} ${staleNote(s)}</h3>
+        <p>${esc(p.description)}</p>
+        <div class="score">
+          <div><div class="l">VISITS</div><div class="v y" data-count="${s.visits ?? ""}">${fmt(s.visits)}</div></div>
+          <div><div class="l">PLAYING</div><div class="v g" data-count="${s.playing ?? ""}">${fmt(s.playing)}</div></div>
+          <div><div class="l">FAVORITES</div><div class="v p" data-count="${s.favorites ?? ""}">${fmt(s.favorites)}</div></div>
+          <div><div class="l">LIKES</div><div class="v">${s.likePct == null ? "—" : s.likePct + "%"}</div></div>
+        </div>
+        <a class="btn-play" href="${esc(url)}" target="_blank" rel="noopener">▶ PLAY</a>
+      </div>
+    </article>`;
+  }).join("");
+
+  // ---------- Code ----------
+  $("#code-list").innerHTML = groups.code.map((p) => {
+    const slug = (p.id || "project").replace(/[^a-z0-9-_]/gi, "");
+    const tags = (p.tags || []).map((t) => `<span class="t">${esc(t)}</span>`).join("");
+    const links = [p.url && `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.linkLabel || "open")}</a>`, p.repo && `<a href="${esc(p.repo)}" target="_blank" rel="noopener">source</a>`].filter(Boolean).join("  ");
+    return `<article class="term reveal">
+      <div class="bar"><i></i><i></i><i></i><span>~/projects/${esc(slug)}</span></div>
+      ${p.image ? `<div class="shot"><img src="${esc(p.image)}" alt="" loading="lazy" /></div>` : ""}
+      <pre><span class="p">$</span> cat README.md
+<b>${esc(p.title)}</b>
+<span class="c"># ${esc(p.description)}</span>
+${tags ? `\n<span class="p">$</span> ls stack/\n${tags}\n` : ""}${links ? `\n<span class="p">$</span> open\n${links}\n` : ""}
+<span class="p">$</span> <span class="cur"></span></pre>
+    </article>`;
+  }).join("");
+
+  // ---------- Events (newest first, upcoming highlighted) ----------
+  const today = new Date().toISOString().slice(0, 10);
+  const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+  $("#ev-list").innerHTML = groups.events.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).map((p) => {
+    const [y, m, d] = String(p.date || "").split("-");
+    const up = (p.date || "") >= today;
+    return `<li class="ev reveal ${up ? "upcoming" : ""}"><article class="pass">
+      <div class="date"><span class="d">${esc(d ? +d : "")}</span><span class="m">${esc(months[+m - 1] || "")}</span><span class="y">${esc(y || "")}</span></div>
+      <div class="info">
+        <span class="role ${up ? "up" : ""}">${up ? "Upcoming · " : ""}${esc(p.role || "Attended")}</span>
+        <h3>${esc(p.title)}</h3>
+        ${p.location ? `<div class="where"><span>📍 ${esc(p.location)}</span></div>` : ""}
+        <p>${esc(p.description)}</p>
+        ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">View event →</a>` : ""}
+      </div>
+      ${p.image ? `<img class="pic" src="${esc(p.image)}" alt="" loading="lazy" />` : ""}
+    </article></li>`;
+  }).join("");
+
+  // ---------- Count-up numbers ----------
+  function countUp(el) {
+    const target = parseFloat(el.dataset.count);
+    if (isNaN(target)) return;
+    if (reduced) return (el.textContent = fmt(target));
+    const t0 = performance.now(), dur = 1600;
+    (function step(t) {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+      el.textContent = fmt(target * e);
+      if (k < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+
+  // ---------- Scroll reveal ----------
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add("in");
+    en.target.querySelectorAll("[data-count]").forEach(countUp);
+    if (en.target.matches("[data-count]")) countUp(en.target);
+    io.unobserve(en.target);
+  }), { threshold: 0.15 });
+  document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = `${(i % 4) * 70}ms`; io.observe(el); });
+
+  // ---------- Cursor glow + tilt (desktop only) ----------
+  if (matchMedia("(pointer: fine)").matches && !reduced) {
+    const glow = $(".cursor-glow");
+    addEventListener("pointermove", (e) => { glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px"; }, { passive: true });
+    document.querySelectorAll(".tilt").forEach((el) => {
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
+      });
+      el.addEventListener("pointerleave", () => (el.style.transform = ""));
+    });
+  }
+
+  // ---------- Starfield (drawn once, cheap) ----------
+  const sc = $("#stars"), sx = sc.getContext("2d");
+  function stars() {
+    sc.width = innerWidth; sc.height = innerHeight; sx.clearRect(0, 0, sc.width, sc.height);
+    for (let i = 0; i < 120; i++) { sx.fillStyle = `rgba(255,255,255,${Math.random() * 0.5})`; sx.fillRect(Math.random() * sc.width, Math.random() * sc.height, 1.2, 1.2); }
+  }
+  stars(); addEventListener("resize", stars);
+
+  // ---------- Matrix rain (only while the code zone is on screen) ----------
+  const mc = $("#matrix");
+  if (mc && groups.code.length && !reduced) {
+    const mx = mc.getContext("2d"), chars = "アイウエオカキクケコサシスセソ0123456789{}<>/$#;=".split("");
+    let cols = [], run = false, raf;
+    const size = () => { mc.width = mc.offsetWidth; mc.height = mc.offsetHeight; cols = Array(Math.ceil(mc.width / 16)).fill(0).map(() => Math.random() * -50); };
+    const draw = () => {
+      mx.fillStyle = "rgba(2,6,4,.12)"; mx.fillRect(0, 0, mc.width, mc.height);
+      mx.fillStyle = "#39ff8a"; mx.font = "14px JetBrains Mono, monospace";
+      cols.forEach((y, i) => { mx.fillText(chars[(Math.random() * chars.length) | 0], i * 16, y * 16); cols[i] = y * 16 > mc.height && Math.random() > 0.975 ? 0 : y + 1; });
+      if (run) raf = setTimeout(() => requestAnimationFrame(draw), 50);
+    };
+    size(); addEventListener("resize", size);
+    new IntersectionObserver(([e]) => { run = e.isIntersecting; clearTimeout(raf); if (run) draw(); }).observe(mc);
+  }
+})();
