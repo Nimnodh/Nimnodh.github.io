@@ -27,6 +27,10 @@
       "url": "https://www.tiktok.com/@whatthezonch"
     },
     {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/people/What-The-Zonch/61596618543090/"
+    },
+    {
       "label": "GitHub",
       "url": "https://github.com/Nimnodh"
     }
@@ -126,6 +130,12 @@
           "followers": 4,
           "likes": 103,
           "posts": 9,
+          "asOf": "2026-12-03"
+        },
+        {
+          "name": "Facebook",
+          "url": "https://www.facebook.com/people/What-The-Zonch/61596618543090/",
+          "followers": 4,
           "asOf": "2026-12-03"
         }
       ]
