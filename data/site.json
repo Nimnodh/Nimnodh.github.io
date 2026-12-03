@@ -181,6 +181,28 @@
       "statsLabel": "my AI-automated video channel"
     },
     {
+      "id": "idle-cyber-empire",
+      "type": "roblox",
+      "title": "Idle Cyber Empire",
+      "placeId": 85193894952736,
+      "universeId": 10766728340,
+      "url": "https://www.roblox.com/games/85193894952736/Idle-Cyber-Empire",
+      "studio": "Amble Studios",
+      "genre": "Incremental Simulator",
+      "launched": "2026-09-16",
+      "description": "A cyberpunk idle empire builder. Run missions, buy ventures that earn while you're offline, collect operatives and fight for the city with your syndicate, including a weekly 35-minute Deterrence battle between two syndicates.",
+      "fallback": {
+        "name": "Idle Cyber Empire",
+        "visits": 2123,
+        "playing": 0,
+        "favorites": 78,
+        "likePct": 74,
+        "maxPlayers": 15,
+        "image": "https://tr.rbxcdn.com/180DAY-1ad6fc51b17f5fda2adcef196befd7fe/768/432/Image/Png/noFilter",
+        "icon": "https://tr.rbxcdn.com/180DAY-af2757ebd376ed04d80359f2285b55dd/512/512/Image/Png/noFilter"
+      }
+    },
+    {
       "id": "line-follower",
       "type": "code",
       "title": "Line follower robot",

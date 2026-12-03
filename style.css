@@ -575,3 +575,19 @@ html, body { overflow-x: clip; }
 
 .term .shot.logo { background: #fff; }
 .term .shot.logo img { filter: none; object-fit: contain; }
+
+/* Roblox extras */
+.rbx-meta { font: 12px var(--mono); color: #93b4ff; margin: -6px 0 10px; letter-spacing: .02em; }
+.rbx-hl { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 12px 0 6px; }
+.rbx-hl > div { padding: 10px 12px; border-radius: 10px; background: rgba(59,130,246,.08); border: 1px solid rgba(59,130,246,.25); display: flex; flex-direction: column; gap: 2px; }
+.rbx-hl b { font: 400 20px "Russo One", var(--display); color: #fff; }
+.rbx-hl span { font: 11px var(--mono); color: #93b4ff; letter-spacing: .06em; text-transform: uppercase; }
+.rbx-note { font: 11px var(--mono); color: var(--muted); margin-bottom: 8px; }
+/* A single game: image beside details instead of one huge card */
+@media (min-width: 901px) {
+  .rbx-list:has(> .rbx-card:only-child) .rbx-card { display: grid; grid-template-columns: 1.15fr 1fr; align-items: stretch; }
+  .rbx-list:has(> .rbx-card:only-child) .rbx-card .shot { aspect-ratio: auto; min-height: 100%; }
+  .rbx-list:has(> .rbx-card:only-child) .rbx-card .shot img.thumb { position: absolute; inset: 0; }
+  .rbx-list:has(> .rbx-card:only-child) .rbx-card .shot img.ico { bottom: 18px; z-index: 1; }
+  .rbx-list:has(> .rbx-card:only-child) .rbx-card .inner { padding-top: 28px; }
+}

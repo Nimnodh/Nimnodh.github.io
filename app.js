@@ -165,6 +165,7 @@
       </div>
       <div class="inner">
         <h3>${esc(s.name || p.title)} ${staleNote(s)}</h3>
+        ${p.studio || p.genre ? `<div class="rbx-meta">${[p.studio && "by " + esc(p.studio), p.genre && esc(p.genre), p.launched && "launched " + esc(dfmt(p.launched))].filter(Boolean).join(" · ")}</div>` : ""}
         <p>${esc(p.description)}</p>
         <div class="score">
           <div><div class="l">VISITS</div><div class="v y" data-count="${s.visits ?? ""}">${fmt(s.visits)}</div></div>
@@ -172,6 +173,7 @@
           <div><div class="l">FAVORITES</div><div class="v p" data-count="${s.favorites ?? ""}">${fmt(s.favorites)}</div></div>
           <div><div class="l">LIKES</div><div class="v">${s.likePct == null ? "—" : s.likePct + "%"}</div></div>
         </div>
+        ${(p.highlights || []).length ? `<div class="rbx-hl">${p.highlights.map((h) => `<div><b>${esc(h.v)}</b><span>${esc(h.l)}</span></div>`).join("")}</div>${p.highlightsNote ? `<div class="rbx-note">${esc(p.highlightsNote)}</div>` : ""}` : ""}
         <a class="btn-play" href="${esc(url)}" target="_blank" rel="noopener">▶ PLAY</a>
       </div>
     </article>`;
