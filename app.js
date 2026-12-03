@@ -31,10 +31,26 @@
   $("#skills").innerHTML = (site.skills || []).map((s) => `<li>${esc(s)}</li>`).join("");
   if (site.email) {
     const er = $("#email-row");
-    er.innerHTML = `<a class="email-btn" href="mailto:${esc(site.email)}"><span>✉</span>${esc(site.email)}</a><button class="copy-btn mono" type="button">copy</button>`;
+    er.innerHTML = `<a class="email-btn" href="mailto:${esc(site.email)}"><span>✉</span><span class="addr">${esc(site.email)}</span></a><button class="copy-btn mono" type="button">copy</button>`;
     er.hidden = false;
-    er.querySelector(".copy-btn").addEventListener("click", (e) => {
-      navigator.clipboard?.writeText(site.email).then(() => { e.target.textContent = "copied ✓"; setTimeout(() => (e.target.textContent = "copy"), 1600); }).catch(() => {});
+    const btn = er.querySelector(".copy-btn");
+    const flash = (t) => { btn.textContent = t; setTimeout(() => (btn.textContent = "copy"), 1800); };
+    // Older trick that works where the Clipboard API is blocked (some in-app browsers, http pages).
+    const legacyCopy = () => {
+      const ta = document.createElement("textarea");
+      ta.value = site.email; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      let ok = false; try { ok = document.execCommand("copy"); } catch {}
+      ta.remove(); return ok;
+    };
+    btn.addEventListener("click", async () => {
+      let ok = false;
+      try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(site.email); ok = true; } } catch {}
+      if (!ok) ok = legacyCopy();
+      if (ok) return flash("copied ✓");
+      // Last resort: select the address so the visitor can copy it by hand.
+      const r = document.createRange(); r.selectNodeContents(er.querySelector(".email-btn .addr")); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      flash("press Ctrl+C");
     });
   }
   $("#links").innerHTML = (site.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("");
