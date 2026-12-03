@@ -31,6 +31,8 @@ jobs:
         run: node scripts/fetch-stats.mjs
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
+      - name: Stamp CSS/JS with this commit so browsers load the new version
+        run: sed -i -E "s/(style\.css|app\.js)\"/\1?v=${GITHUB_SHA::7}\"/g" index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
