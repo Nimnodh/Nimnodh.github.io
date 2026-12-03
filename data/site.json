@@ -191,8 +191,7 @@
         "Fusion 360",
         "Embedded"
       ],
-      "image": "assets/line-follower-circuit.jpg",
-      "imageIsLogo": true
+      "image": "assets/line-follower-circuit.jpg"
     },
     {
       "id": "growsmart",
@@ -235,7 +234,8 @@
       ],
       "url": "https://nimnodh.github.io",
       "repo": "https://github.com/Nimnodh/Nimnodh.github.io",
-      "linkLabel": "live site"
+      "linkLabel": "live site",
+      "image": "assets/website-preview.jpg"
     },
     {
       "id": "science-buzz",
