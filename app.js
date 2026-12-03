@@ -40,8 +40,8 @@
 
   // ---------- Grouping ----------
   // youtube -> Creator Studio, roblox -> Game Lobby, event -> Events, anything else -> Projects Lab
-  const zoneOf = (p) => ({ youtube: "youtube", roblox: "roblox", event: "events" }[p.type] || "code");
-  const groups = { youtube: [], roblox: [], code: [], events: [] };
+  const zoneOf = (p) => ({ youtube: "youtube", roblox: "roblox", event: "events", experience: "experience" }[p.type] || "code");
+  const groups = { youtube: [], roblox: [], code: [], events: [], experience: [] };
   projects.forEach((p) => groups[zoneOf(p)].push(p));
 
   // ---------- Totals ----------
@@ -52,7 +52,7 @@
     { v: sum(groups.youtube, "shortCount") + groups.youtube.reduce((t, p) => t + (p.platforms || []).reduce((u, x) => u + (x.posts || 0), 0), 0), l: "Shorts & Reels", a: "var(--cyan)" },
     { v: sum(groups.youtube, "subscribers"), l: "subscribers", a: "var(--yt)" },
     { v: sum(groups.roblox, "visits"), l: "Game visits", a: "var(--rbx)" },
-    { v: projects.length - groups.events.length, l: "Projects", a: "var(--matrix)" },
+    { v: groups.code.length + groups.youtube.length + groups.roblox.length, l: "Projects", a: "var(--matrix)" },
   ].filter((t) => t.v > 0).slice(0, 4);
   $("#totals").innerHTML = totals.map((t) => `<div class="hs" style="--accent:${t.a}"><b data-count="${t.v}">0</b><span>${t.l}</span></div>`).join("");
   // hero is visible on load, so count these up right away
@@ -66,7 +66,7 @@
     { id: "youtube", cls: "yt", k: "▶", t: "Creator Studio", s: "YouTube channels" },
     { id: "roblox", cls: "rbx", k: "◆", t: "Game Lobby", s: "Roblox games" },
     { id: "code", cls: "code", k: ">_", t: "./projects_lab", s: "Personal & code projects" },
-    { id: "events", cls: "ev", k: "★", t: "Events", s: "Events & moments" },
+    { id: "events", cls: "ev", k: "★", t: "Awards & Events", s: "awards & events" },
   ].filter((z) => groups[z.id].length);
   $("#zone-nav").innerHTML = tiles.map((z) => `<a class="zone-tile ${z.cls}" href="#${z.id}"><span class="k">${z.k}</span><span class="arrow">↗</span><span class="t">${z.t}</span><span class="s">${groups[z.id].length} ${z.s}</span></a>`).join("");
   tiles.forEach((z) => ($("#" + z.id).hidden = false));
@@ -177,6 +177,14 @@ ${tags ? `\n<span class="p">$</span> ls stack/\n${tags}\n` : ""}${links ? `\n<sp
 
   // Zones are hidden until rendered, so jump to a #zone link now that they exist.
   try { if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView(); } catch {}
+
+  // ---------- Experience ----------
+  $("#exp-list").innerHTML = groups.experience.map((p) => `<li class="exp reveal">
+      <div class="when mono">${esc(p.start || "")}${p.end ? " – " + esc(p.end) : ""}</div>
+      <div class="what"><h3>${esc(p.role)}</h3><div class="org">${esc(p.org)}${p.location ? ` · <span>${esc(p.location)}</span>` : ""}</div>
+      ${(p.points || []).length ? `<ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>
+    </li>`).join("");
+  $("#experience").hidden = !groups.experience.length;
 
   // ---------- Count-up numbers ----------
   function countUp(el) {

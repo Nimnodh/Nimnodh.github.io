@@ -1,17 +1,18 @@
 {
   "name": "Nimnodh De Alwis",
-  "tagline": "Robotics & Mechatronics student · YouTuber · Web developer · Game creator",
-  "bio": "I'm Nimnodh, a Robotics and Mechatronics Engineering student at RMIT Vietnam, originally from Colombo, Sri Lanka. I run What The Zonch, a YouTube channel of 3D-animated \"what if\" videos that ask dumb questions smartly. I also build websites and games, and I love turning curious ideas into things people can watch, play and use.",
-  "location": "Vietnam · from Colombo, Sri Lanka",
+  "tagline": "Robotics & Mechatronics student · Building robots and apps with AI · Creator of What The Zonch · Open to internships",
+  "bio": "I'm Nimnodh, a first-year Robotics & Mechatronics Engineering student at RMIT Vietnam, from Sri Lanka. I like building things, mostly robots and AI-powered apps. I built a line follower robot during my internship at Zone24x7, won a Bronze Award at the International Creativity and Innovation Award for GROWSMART, and my team won the Commander's Cup at NASA Advanced Space Academy. I also run What The Zonch, a fully AI-automated video channel. I'm open to internships and remote roles in robotics, AI and software.",
+  "location": "Ho Chi Minh City, Vietnam · from Colombo, Sri Lanka",
   "avatar": "https://yt3.googleusercontent.com/0S2dNuQAS86n7FFUmw6BBZyRV9BZ-z8prZ_LwQVKXEbPOQ42-gWzgT_NKV_1LZk0dyuW05zQ=s400-c-k-c0x00ffffff-no-rj",
   "skills": [
-    "3D animation & storytelling",
-    "Video editing",
-    "HTML & CSS",
-    "JavaScript",
-    "Roblox Studio",
-    "Robotics & mechatronics",
-    "Google Cloud basics"
+    "Robotics & embedded systems",
+    "ESP32 · MicroPython",
+    "Autodesk Fusion 360",
+    "Python",
+    "JavaScript · HTML · CSS",
+    "AI workflows with Claude",
+    "3D animation & video",
+    "Project & event management"
   ],
   "links": [
     {
@@ -179,6 +180,41 @@
       ]
     },
     {
+      "id": "line-follower",
+      "type": "code",
+      "title": "Line follower robot",
+      "description": "Built from scratch during my Zone24x7 internship. ESP32 brain, L298N motor driver, QTR-8A infrared array and a 12V boosted Li-ion supply, with a chassis modelled in Fusion 360.",
+      "tags": [
+        "ESP32",
+        "MicroPython",
+        "Fusion 360",
+        "Embedded"
+      ]
+    },
+    {
+      "id": "growsmart",
+      "type": "code",
+      "title": "GROWSMART: smart indoor plant growth",
+      "description": "An automated growing system using colour- and temperature-controlled LEDs to grow plants faster with less energy. National \"Super 8\" finalist and Bronze Award winner at the ICIA international finals.",
+      "tags": [
+        "Research",
+        "LED control",
+        "Hardware",
+        "Bronze Award"
+      ]
+    },
+    {
+      "id": "ewb",
+      "type": "code",
+      "title": "EWB Challenge: Loidahar Village, Timor-Leste",
+      "description": "In progress. Team design proposal for Engineers Without Borders Australia's brief with WaterAid Australia. Our focus is English education, so we're researching the community and comparing design ideas.",
+      "tags": [
+        "Engineers Without Borders",
+        "Team project",
+        "RMIT"
+      ]
+    },
+    {
       "id": "this-website",
       "type": "code",
       "title": "Personal portfolio",
@@ -193,6 +229,115 @@
       "url": "https://nimnodh.github.io",
       "repo": "https://github.com/Nimnodh/Nimnodh.github.io",
       "linkLabel": "live site"
+    },
+    {
+      "id": "science-buzz",
+      "type": "code",
+      "title": "The Science Buzz (Chief Editor)",
+      "description": "Led the team behind my school's first printed science magazine: 20 articles, two of them mine, printed and launched, and now kept in the school library.",
+      "tags": [
+        "Leadership",
+        "Writing"
+      ]
+    },
+    {
+      "id": "child-action",
+      "type": "code",
+      "title": "Fundraiser for Child Action Lanka",
+      "description": "Raised Rs. 176,950 against a Rs. 40,000 target (over 4x), plus $715 and £100 from overseas, and bought supplies for the children's centre.",
+      "tags": [
+        "Community",
+        "Duke of Edinburgh"
+      ]
+    },
+    {
+      "id": "nasa",
+      "type": "event",
+      "title": "Commander's Cup, NASA Advanced Space Academy",
+      "date": "2025-06-15",
+      "location": "U.S. Space & Rocket Center, Huntsville, Alabama",
+      "role": "Winning team",
+      "description": "Highest overall team score across mission simulations and engineering challenges. Worked Mission Control on a 6-hour simulated Mars mission, trained for spacewalks underwater and built an ablative heat shield. Earned a $2,000 renewable scholarship to the University of Alabama."
+    },
+    {
+      "id": "icia",
+      "type": "event",
+      "title": "Bronze Award, International Creativity and Innovation Award",
+      "date": "2025-04-15",
+      "location": "Ho Chi Minh City",
+      "role": "Bronze Award",
+      "description": "Presented GROWSMART to an international judging panel at the finals."
+    },
+    {
+      "id": "dofe",
+      "type": "event",
+      "title": "Duke of Edinburgh's International Award: Gold",
+      "date": "2026-06-15",
+      "location": "Sri Lanka",
+      "role": "Gold, Silver & Bronze",
+      "description": "Completed all three levels, including sailing, teaching Python and 3D modelling, hiking the Pekoe Trail and a residential volunteer stay at Child Action Lanka."
+    },
+    {
+      "id": "fobisia",
+      "type": "event",
+      "title": "FOBISIA Maths Code Breaking Competition",
+      "date": "2023-12-15",
+      "location": "Online",
+      "role": "Certificate of Merit",
+      "description": "Completed all levels of the cryptography and logic challenge in a field of 17,000+ students."
+    },
+    {
+      "id": "rise",
+      "type": "experience",
+      "role": "Development Department Member",
+      "org": "RMIT Innovation and Social Entrepreneurship Club (RISE)",
+      "start": "Nov 2026",
+      "end": "Present",
+      "location": "Ho Chi Minh City",
+      "points": [
+        "Selected after CV and interview rounds"
+      ]
+    },
+    {
+      "id": "neo",
+      "type": "experience",
+      "role": "Technology Department Member",
+      "org": "RMIT Neo Culture Tech",
+      "start": "Nov 2026",
+      "end": "Present",
+      "location": "Ho Chi Minh City",
+      "points": [
+        "Selected after CV and interview rounds"
+      ]
+    },
+    {
+      "id": "zone24x7",
+      "type": "experience",
+      "role": "Engineering Intern",
+      "org": "Zone24x7",
+      "start": "Jul 2025",
+      "end": "Aug 2025",
+      "location": "Colombo, Sri Lanka",
+      "points": [
+        "Designed and built a line follower robot as my own project",
+        "Modelled the chassis in Autodesk Fusion 360",
+        "ESP32 + L298N driver, geared DC motors, QTR-8A IR array, Li-ion with MT3608 boost to 12V",
+        "Wrote MicroPython for motor control, sensing and line following, and documented the build"
+      ]
+    },
+    {
+      "id": "interact",
+      "type": "experience",
+      "role": "Secretary & Director of Community Service",
+      "org": "Interact Club, The British School in Colombo",
+      "start": "Jun 2023",
+      "end": "Jul 2025",
+      "location": "Colombo, Sri Lanka",
+      "points": [
+        "Executive board member, led board meetings and all club communication",
+        "Organised a beach cleanup with 28 volunteers",
+        "Worked on Interact District projects with other schools"
+      ]
     }
   ],
   "statsUpdated": "2026-12-03"

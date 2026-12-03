@@ -171,6 +171,16 @@ h3 { font-family: var(--display); font-size: 20px; margin-bottom: 16px; }
 .total .lbl { color: var(--muted); font-size: 14px; }
 .updated { color: var(--muted); font-size: 12px; margin-top: 16px; }
 
+/* ============ Experience ============ */
+.exp-list { list-style: none; display: grid; gap: 14px; }
+.exp { display: grid; grid-template-columns: 170px 1fr; gap: 24px; padding: 24px 28px; border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(160deg, var(--glass-hi), var(--glass)); }
+.exp .when { color: var(--violet); font-size: 13px; padding-top: 4px; }
+.exp h3 { margin: 0 0 2px; font-size: 19px; }
+.exp .org { color: #d6d4f0; font-size: 15px; }
+.exp .org span { color: var(--muted); }
+.exp ul { margin: 12px 0 0 18px; color: var(--muted); font-size: 14px; display: grid; gap: 4px; }
+@media (max-width: 700px) { .exp { grid-template-columns: 1fr; gap: 6px; padding: 20px; } }
+
 /* ============ Zone picker ============ */
 .lead { color: var(--muted); font-size: 18px; margin: -18px 0 24px; }
 .zone-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
