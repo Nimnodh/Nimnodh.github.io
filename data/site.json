@@ -167,7 +167,7 @@
         "visits": 64622
       }
     },
-    "note": "Combined across every game I've made: {n} experiences under Amble Studios and my earlier groups, including archived ones."
+    "note": "Combined across every game I've made under Amble Studios and my earlier groups, including archived ones. Idle Cyber Empire is the only one public right now."
   },
   "projects": [
     {
@@ -319,7 +319,7 @@
       "studio": "Amble Studios",
       "genre": "Incremental Simulator",
       "launched": "2026-09-16",
-      "description": "A cyberpunk idle empire builder. Run missions, buy ventures that earn while you're offline, collect operatives and fight for the city with your syndicate, including a weekly 35-minute Deterrence battle between two syndicates.",
+      "description": "A cyberpunk idle empire builder. Run missions, buy ventures that earn while you're offline, collect operatives and fight for the city with your syndicate, including a weekly 35-minute Deterrence battle between two syndicates. I built it as a test game, to learn how the Roblox recommendation algorithm, sponsored ads and player retention work before a full launch.",
       "highlights": [
         {
           "v": "226",
@@ -346,7 +346,7 @@
           "l": "ad click-through"
         }
       ],
-      "highlightsNote": "Roblox Creator Analytics, Sep 16 to Dec 2, 2026. The peak came from a 10-day sponsored ads test in October.",
+      "highlightsNote": "Roblox Creator Analytics, Sep 16 to Dec 2, 2026. The peak came from a 10-day sponsored ads test in October; the game isn't being actively promoted while I work on the next one.",
       "fallback": {
         "name": "Idle Cyber Empire",
         "visits": 2123,
