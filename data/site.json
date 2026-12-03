@@ -23,6 +23,10 @@
       "url": "https://www.linkedin.com/in/nimnodh-de-alwis/"
     },
     {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/whatthezonch/"
+    },
+    {
       "label": "TikTok",
       "url": "https://www.tiktok.com/@whatthezonch"
     },
@@ -124,6 +128,13 @@
         }
       ],
       "platforms": [
+        {
+          "name": "Instagram",
+          "url": "https://www.instagram.com/whatthezonch/",
+          "followers": 3,
+          "posts": 12,
+          "asOf": "2026-12-03"
+        },
         {
           "name": "TikTok",
           "url": "https://www.tiktok.com/@whatthezonch",
