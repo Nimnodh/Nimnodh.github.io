@@ -12,5 +12,5 @@ const sitePath = "data/site.json";
 writeFileSync(sitePath, stamp(readFileSync(sitePath, "utf8"), /(assets\/[^"?]+)(")/g));
 
 const htmlPath = "index.html";
-writeFileSync(htmlPath, stamp(readFileSync(htmlPath, "utf8"), /((?:style\.css|app\.js|assets\/[^"?]+))(")/g));
+writeFileSync(htmlPath, stamp(readFileSync(htmlPath, "utf8"), /((?:style\.css|app\.js|favicon\.ico|assets\/[^"?]+))(")/g));
 console.log("Stamped asset URLs with content hashes");
