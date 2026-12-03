@@ -544,3 +544,7 @@ html, body { overflow-x: clip; }
 .yt-card .player img { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; opacity: 1; box-shadow: 0 20px 50px -20px #000; }
 .yt-card:hover .player img { transform: scale(1.02); opacity: 1; }
 .yt-card .player .play { position: absolute; }
+
+/* Smoother scrolling: keep heavy layers on their own GPU layer */
+.bg .blob, .cursor-glow { will-change: transform; }
+.zone { contain: paint; }

@@ -16,7 +16,7 @@
   const projects = site.projects || [];
 
   // ---------- Basics ----------
-  document.title = site.name ? `${site.name} · Portfolio` : "Portfolio";
+  document.title = site.tabTitle || (site.name ? `${site.name.split(" ")[0]} · Portfolio` : "Portfolio");
   document.querySelectorAll("[data-bind]").forEach((el) => { const v = site[el.dataset.bind]; if (v) el.textContent = v; });
   if (site.avatar) $("#avatar").src = site.avatar;
   $("#year").textContent = new Date().getFullYear();
@@ -267,6 +267,27 @@ ${tags ? `\n<span class="p">$</span> ls stack/\n${tags}\n` : ""}${links ? `\n<sp
   box.addEventListener("click", (e) => { if (e.target === box || e.target.classList.contains("lb-x")) close(); });
   addEventListener("keydown", (e) => { if (box.hidden) return; if (e.key === "Escape") close(); if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
 
+  // ---------- Smooth mouse-wheel scrolling ----------
+  // Touchpads and phones already scroll smoothly, so only notched mouse wheels are eased.
+  if (!reduced && matchMedia("(pointer: fine)").matches) {
+    let target = scrollY, cur = scrollY, raf = 0;
+    const maxY = () => document.documentElement.scrollHeight - innerHeight;
+    const step = () => {
+      cur += (target - cur) * 0.14;
+      if (Math.abs(target - cur) < 0.6) cur = target;
+      window.scrollTo({ top: cur, behavior: "instant" });
+      raf = cur === target ? 0 : requestAnimationFrame(step);
+    };
+    addEventListener("wheel", (e) => {
+      const notched = e.deltaMode === 1 || (Math.abs(e.deltaY) >= 50 && Number.isInteger(e.deltaY) && !e.deltaX);
+      if (!notched || e.ctrlKey || !box.hidden) return;
+      e.preventDefault();
+      if (!raf) target = cur = scrollY;
+      target = Math.max(0, Math.min(maxY(), target + e.deltaY * (e.deltaMode === 1 ? 40 : 1)));
+      if (!raf) raf = requestAnimationFrame(step);
+    }, { passive: false });
+    addEventListener("scroll", () => { if (!raf) target = cur = scrollY; }, { passive: true });
+  }
   // ---------- Starfield (drawn once, cheap) ----------
   const sc = $("#stars"), sx = sc.getContext("2d");
   function stars() {
