@@ -195,13 +195,15 @@
       "id": "growsmart",
       "type": "code",
       "title": "GROWSMART: smart indoor plant growth",
-      "description": "An automated growing system using colour- and temperature-controlled LEDs to grow plants faster with less energy. National \"Super 8\" finalist and Bronze Award winner at the ICIA international finals.",
+      "description": "A smart indoor plant growth system that grows plants pesticide-free from seed to maturity with no sunlight. Temperature, humidity, soil moisture and CO2 sensors drive automatic watering, ventilation and red, blue and daylight LED grow lights. National Super 8 finalist and Bronze Award winner at the ICIA 2025 finals in Vietnam.",
       "tags": [
-        "Research",
-        "LED control",
-        "Hardware",
+        "Arduino",
+        "Sensors",
+        "Grow LEDs",
+        "Automation",
         "Bronze Award"
-      ]
+      ],
+      "image": "assets/events/icia-nat-prototype-sm.jpg"
     },
     {
       "id": "ewb",
@@ -301,11 +303,65 @@
     {
       "id": "icia",
       "type": "event",
-      "title": "Bronze Award, International Creativity and Innovation Award",
+      "title": "Bronze Award, ICIA 2025 Global Round",
       "date": "2025-04-15",
-      "location": "Ho Chi Minh City",
+      "location": "Ho Chi Minh City, Vietnam",
       "role": "Bronze Award",
-      "description": "Presented GROWSMART to an international judging panel at the finals."
+      "description": "Represented Sri Lanka at the International Creativity and Innovation Award finals with GROWSMART, our smart indoor plant growth system. We rebuilt it for the finals as a two-tier acrylic grow unit and presented it to an international judging panel.",
+      "photos": [
+        {
+          "src": "assets/events/icia-final-medal.jpg",
+          "thumb": "assets/events/icia-final-medal-sm.jpg",
+          "alt": "Nimnodh with the Bronze medal and the Sri Lankan flag at the ICIA 2025 finals"
+        },
+        {
+          "src": "assets/events/icia-final-booth.jpg",
+          "thumb": "assets/events/icia-final-booth-sm.jpg",
+          "alt": "Nimnodh at the GROWSMART booth at the ICIA finals"
+        },
+        {
+          "src": "assets/events/icia-final-poster.jpg",
+          "thumb": "assets/events/icia-final-poster-sm.jpg",
+          "alt": "Nimnodh next to the GROWSMART poster at the ICIA finals"
+        },
+        {
+          "src": "assets/events/icia-final-setup.jpg",
+          "thumb": "assets/events/icia-final-setup-sm.jpg",
+          "alt": "The GROWSMART finals setup with its project poster"
+        }
+      ]
+    },
+    {
+      "id": "icia-nat",
+      "type": "event",
+      "title": "Super 8 Finalist, ICIA 2025 Sri Lanka National Selections",
+      "date": "2025-03-15",
+      "location": "Sri Lanka · National Selections by Meu Labs",
+      "role": "Super 8 finalist",
+      "description": "Our first GROWSMART prototype: a sensor-controlled grow tank with an automatic water pump, ventilation fan and LCD readout. It made the national Super 8 and earned our team a place representing Sri Lanka at the finals in Vietnam.",
+      "photos": [
+        {
+          "src": "assets/events/icia-nat-pitch.jpg",
+          "thumb": "assets/events/icia-nat-pitch-sm.jpg",
+          "alt": "Nimnodh explaining the GROWSMART prototype to a judge"
+        },
+        {
+          "src": "assets/events/icia-nat-prototype.jpg",
+          "thumb": "assets/events/icia-nat-prototype-sm.jpg",
+          "alt": "The first GROWSMART prototype at the national selections"
+        },
+        {
+          "src": "assets/events/icia-nat-team.jpg",
+          "thumb": "assets/events/icia-nat-team-sm.jpg",
+          "alt": "Nimnodh and a teammate with the GROWSMART prototype"
+        },
+        {
+          "src": "assets/events/icia-nat-certs.jpg",
+          "thumb": "assets/events/icia-nat-certs-sm.jpg",
+          "alt": "Receiving certificates at the ICIA Sri Lanka National Selections"
+        }
+      ],
+      "photoCredit": "Meu Labs and personal photos"
     },
     {
       "id": "dofe",
