@@ -392,6 +392,7 @@ h3 { font-family: var(--display); font-size: 20px; margin-bottom: 16px; }
 .ev-photos img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
 .ev-photos a:hover img { transform: scale(1.06); }
 .ev-photos .cover { aspect-ratio: 3 / 2; }
+.ev-photos .cover img, .ev-photos .strip img { object-position: 50% 25%; }
 .ev-photos .strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 8px; }
 .ev-photos .strip a { aspect-ratio: 3 / 2; }
 .ev-photos figcaption { font: 11px var(--mono); color: #a8957a; }

@@ -257,7 +257,45 @@
       "date": "2025-06-15",
       "location": "U.S. Space & Rocket Center, Huntsville, Alabama",
       "role": "Winning team",
-      "description": "Highest overall team score across mission simulations and engineering challenges. Worked Mission Control on a 6-hour simulated Mars mission, trained for spacewalks underwater and built an ablative heat shield. Earned a $2,000 renewable scholarship to the University of Alabama."
+      "description": "Highest overall team score across mission simulations and engineering challenges. Worked Mission Control on a 6-hour simulated Mars mission, trained for spacewalks underwater and built an ablative heat shield. Earned a $2,000 renewable scholarship to the University of Alabama.",
+      "photos": [
+        {
+          "src": "assets/events/nasa-graduate.jpg",
+          "thumb": "assets/events/nasa-graduate-sm.jpg",
+          "alt": "Nimnodh holding the official Space Camp graduate certificate"
+        },
+        {
+          "src": "assets/events/nasa-shuttle.jpg",
+          "thumb": "assets/events/nasa-shuttle-sm.jpg",
+          "alt": "Nimnodh in front of the Pathfinder space shuttle in Huntsville"
+        },
+        {
+          "src": "assets/events/nasa-scuba.jpg",
+          "thumb": "assets/events/nasa-scuba-sm.jpg",
+          "alt": "Scuba training in the underwater astronaut training tank"
+        },
+        {
+          "src": "assets/events/nasa-spacewalk.jpg",
+          "thumb": "assets/events/nasa-spacewalk-sm.jpg",
+          "alt": "Working on a spacewalk task in a spacesuit"
+        },
+        {
+          "src": "assets/events/nasa-multiaxis.jpg",
+          "thumb": "assets/events/nasa-multiaxis-sm.jpg",
+          "alt": "Being strapped into the multi-axis trainer"
+        },
+        {
+          "src": "assets/events/nasa-mars.jpg",
+          "thumb": "assets/events/nasa-mars-sm.jpg",
+          "alt": "Mars habitat mission simulation, Sol 1"
+        },
+        {
+          "src": "assets/events/nasa-cockpit.jpg",
+          "thumb": "assets/events/nasa-cockpit-sm.jpg",
+          "alt": "At the controls in the space station simulator"
+        }
+      ],
+      "photoCredit": "Space Camp and personal photos"
     },
     {
       "id": "icia",
