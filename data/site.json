@@ -178,8 +178,8 @@
       "description": "Asking dumb questions. Smartly. A 3D-animated \"what if\" channel run by an end-to-end AI workflow I designed and keep testing with Claude and Claude Skills. Each topic becomes a long video plus a batch of Shorts and Reels, published across platforms.",
       "url": "https://www.youtube.com/@WhatTheZonch",
       "fallback": {
-        "subscribers": 42,
-        "videos": 16,
+        "subscribers": 52,
+        "videos": 17,
         "image": "https://yt3.googleusercontent.com/0S2dNuQAS86n7FFUmw6BBZyRV9BZ-z8prZ_LwQVKXEbPOQ42-gWzgT_NKV_1LZk0dyuW05zQ=s240-c-k-c0x00ffffff-no-rj",
         "banner": "https://yt3.googleusercontent.com/FJGuOjzlthX40fIidgw-7AYQAvE5F_fFKOr1qLyZvdGSlNxgRQ_lbQ1PjzEc4FrzfQkFX3Eo-g=w1280-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj",
         "latest": [
@@ -189,26 +189,26 @@
             "thumb": "https://i.ytimg.com/vi/WvE89GLYEEA/hqdefault.jpg"
           }
         ],
-        "views": 18118,
+        "views": 25372,
         "longCount": 3,
-        "longViews": 12120,
-        "shortCount": 13,
-        "shortViews": 5624,
+        "longViews": 19160,
+        "shortCount": 14,
+        "shortViews": 6507,
         "topVideos": [
           {
             "id": "fwonpadwIFI",
             "title": "What If All 8 Billion People Moved to Australia?",
-            "views": 12000
+            "views": 19000
           },
           {
             "id": "Kw6C_w9upcM",
             "title": "What If EVERYONE Called in Sick for GTA 6?",
-            "views": 71
+            "views": 84
           },
           {
             "id": "WvE89GLYEEA",
             "title": "What If You Never Slept Again? (Day by Day)",
-            "views": 49
+            "views": 76
           }
         ],
         "topShorts": [
@@ -220,7 +220,7 @@
           {
             "id": "PH9Je88XpVU",
             "title": "Day 3 With No Sleep: You Start Seeing Things 👀",
-            "views": 1000
+            "views": 1100
           },
           {
             "id": "Er305SV64qo",
@@ -262,15 +262,15 @@
           "name": "Instagram",
           "url": "https://www.instagram.com/whatthezonch/",
           "followers": 3,
-          "posts": 12,
-          "asOf": "2026-12-03",
-          "views": 9250
+          "posts": 13,
+          "asOf": "2026-12-07",
+          "views": 9427
         },
         {
           "name": "TikTok",
           "url": "https://www.tiktok.com/@whatthezonch",
           "followers": 4,
-          "likes": 103,
+          "likes": 104,
           "posts": 13,
           "asOf": "2026-12-03",
           "views": 6162
@@ -278,10 +278,10 @@
         {
           "name": "Facebook",
           "url": "https://www.facebook.com/people/What-The-Zonch/61596618543090/",
-          "followers": 4,
-          "asOf": "2026-12-03",
-          "views": 2812,
-          "posts": 13
+          "followers": 5,
+          "asOf": "2026-12-07",
+          "views": 4037,
+          "posts": 14
         }
       ],
       "topClips": [
