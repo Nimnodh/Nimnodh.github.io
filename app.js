@@ -78,19 +78,53 @@
 
   // ---------- Totals ----------
   const sum = (arr, key) => arr.reduce((t, p) => t + (stats[p.id]?.[key] || 0), 0);
-  const totals = [
-    { v: sum(groups.youtube, "views") + groups.youtube.reduce((t, p) => t + (p.platforms || []).reduce((u, x) => u + (x.views || 0), 0), 0), l: `views across ${groups.youtube.reduce((t, p) => t + 1 + (p.platforms || []).length, 0)} platforms`, a: "var(--pink)" },
-    { v: sum(groups.youtube, "longCount"), l: "videos", a: "var(--violet)" },
-    { v: sum(groups.youtube, "shortCount") + groups.youtube.reduce((t, p) => t + (p.platforms || []).reduce((u, x) => u + (x.posts || 0), 0), 0), l: "Shorts & Reels", a: "var(--cyan)" },
-    { v: sum(groups.youtube, "subscribers"), l: "subscribers", a: "var(--yt)" },
-    { v: sum(groups.roblox, "visits"), l: "Game visits", a: "var(--rbx)" },
-    { v: groups.code.length + groups.youtube.length + groups.roblox.length, l: "Projects", a: "var(--matrix)" },
-  ].filter((t) => t.v > 0).slice(0, 4);
+  // Hero slideshow: each slide is one headline area with its three strongest numbers
+  const plats = (p) => p.platforms || [];
+  const ytViews = sum(groups.youtube, "views") + groups.youtube.reduce((t, p) => t + plats(p).reduce((u, x) => u + (x.views || 0), 0), 0);
+  const ytPlatforms = groups.youtube.reduce((t, p) => t + 1 + plats(p).length, 0);
+  const bestVideo = Math.max(0, ...groups.youtube.flatMap((p) => { const s = stats[p.id] || {}; return [...(s.topVideos || []), ...(s.topShorts || []), ...(p.topClips || [])].map((x) => x.views || 0); }));
+  const posted = sum(groups.youtube, "longCount") + sum(groups.youtube, "shortCount") + groups.youtube.reduce((t, p) => t + plats(p).reduce((u, x) => u + (x.posts || 0), 0), 0);
+  const studio = site.robloxStudio ? { ...(site.robloxStudio.fallback || {}), ...(statsFile.studio || {}) } : {};
   const yt0 = groups.youtube[0];
-  if (yt0 && totals.length) { const l = $("#stats-label"); l.innerHTML = `<span class="new">NEW PROJECT</span> ${esc(yt0.title || "")}${yt0.statsLabel ? ` · ${esc(yt0.statsLabel)}` : " · launched 2026"} <span class="arr">→</span>`; l.hidden = false; }
-  $("#totals").innerHTML = totals.map((t) => `<div class="hs" style="--accent:${t.a}"><b data-count="${t.v}">0</b><span>${t.l}</span></div>`).join("");
-  // hero is visible on load, so count these up right away
-  setTimeout(() => document.querySelectorAll("#totals [data-count]").forEach((el) => countUp(el)), 400);
+  const slides = [
+    yt0 && { tag: "NEW PROJECT", cls: "yt", href: "#youtube", text: `${yt0.title || ""}${yt0.statsLabel ? " · " + yt0.statsLabel : ""}`, stats: [
+      { v: ytViews, l: `views across ${ytPlatforms} platforms`, a: "var(--pink)" },
+      { v: bestVideo, l: "views on one video", a: "var(--violet)" },
+      { v: posted, l: "videos & reels posted", a: "var(--cyan)" }] },
+    studio.visits && groups.roblox.length && { tag: "MY STUDIO", cls: "rbx", href: "#roblox", text: `${site.robloxStudio.name} · Roblox games since ${site.robloxStudio.since || ""}`, stats: [
+      { v: studio.visits, l: "game visits", a: "var(--rbx)" },
+      { v: studio.members, l: "community members", a: "var(--cyan)" },
+      { v: studio.favorites, l: "favourites", a: "var(--violet)" }] },
+    { tag: "ACROSS EVERYTHING", cls: "all", href: "#events", text: "Videos, games, robots and competitions", stats: [
+      { v: ytViews + (studio.visits || 0), l: "views & game visits", a: "var(--pink)" },
+      { v: groups.events.length, l: "awards & events", a: "var(--amber, #fbbf24)" },
+      { v: groups.code.length + groups.youtube.length + groups.roblox.length, l: "projects built", a: "var(--matrix)" }] },
+  ].filter(Boolean).map((s) => ({ ...s, stats: s.stats.filter((t) => t.v > 0) })).filter((s) => s.stats.length);
+  const hsBox = $("#totals");
+  hsBox.innerHTML = `<div class="hs-track">${slides.map((s, i) => `<div class="hs-slide${i ? "" : " on"}" aria-hidden="${i ? "true" : "false"}">
+      <a class="stats-label mono" href="${s.href}"><span class="new ${s.cls}">${esc(s.tag)}</span> ${esc(s.text)} <span class="arr">→</span></a>
+      <div class="hero-stats">${s.stats.map((t) => `<div class="hs" style="--accent:${t.a}"><b data-count="${t.v}">${fmt(t.v)}</b><span>${esc(t.l)}</span></div>`).join("")}</div>
+    </div>`).join("")}</div>
+    ${slides.length > 1 ? `<div class="hs-dots">${slides.map((s, i) => `<button type="button" class="${i ? "" : "on"}" aria-label="Show ${esc(s.tag.toLowerCase())} stats"><i></i></button>`).join("")}</div>` : ""}`;
+  const sEls = [...hsBox.querySelectorAll(".hs-slide")], dEls = [...hsBox.querySelectorAll(".hs-dots button")];
+  let hsCur = 0, hsTimer = 0;
+  const DWELL = 5500;
+  function hsShow(n) {
+    if (n === hsCur) return;
+    sEls[hsCur].classList.remove("on"); sEls[hsCur].classList.add("out"); sEls[hsCur].setAttribute("aria-hidden", "true");
+    const old = sEls[hsCur]; setTimeout(() => old.classList.remove("out"), 700);
+    hsCur = n;
+    sEls[hsCur].classList.add("on"); sEls[hsCur].setAttribute("aria-hidden", "false");
+    sEls[hsCur].querySelectorAll("[data-count]").forEach(countUp);
+    dEls.forEach((d, i) => d.classList.toggle("on", i === hsCur));
+  }
+  function hsPlay() { clearInterval(hsTimer); if (!reduced && sEls.length > 1) hsTimer = setInterval(() => hsShow((hsCur + 1) % sEls.length), DWELL); hsBox.style.setProperty("--dwell", DWELL + "ms"); }
+  dEls.forEach((d, i) => d.addEventListener("click", () => { hsShow(i); hsPlay(); }));
+  hsBox.addEventListener("mouseenter", () => { clearInterval(hsTimer); hsBox.classList.add("paused"); });
+  hsBox.addEventListener("mouseleave", () => { hsBox.classList.remove("paused"); hsPlay(); });
+  hsPlay();
+  // hero is visible on load, so count the first slide up right away
+  setTimeout(() => sEls[0]?.querySelectorAll("[data-count]").forEach((el) => countUp(el)), 400);
   const dfmt = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   const stamp = statsFile.fetchedAt || site.statsUpdated;
   if (stamp) $("#updated").textContent = `// stats last updated ${dfmt(stamp)}`;
